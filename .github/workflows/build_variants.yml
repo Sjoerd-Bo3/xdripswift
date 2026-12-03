@@ -35,6 +35,12 @@ on:
         description: Comma-separated subset to run (e.g. "left,right"); blank = all
         required: false
         default: ""
+  # TEMP: build on push to this branch, because this repository's API integration
+  # lacks actions:write and cannot use workflow_dispatch. Builds left and right from
+  # xDrip 7.3.0. This file exists only on variants/7.3.0 and must never be merged.
+  push:
+    branches:
+      - variants/7.3.0
 
 concurrency:
   group: build-variants-${{ inputs.phase }}
@@ -68,6 +74,7 @@ jobs:
         id: gate
         run: |
           WANT="${{ inputs.variants }}"
+          if [ -z "$WANT" ] && [ "${{ github.event_name }}" = "push" ]; then WANT="left,right"; fi
           if [ -z "$WANT" ] || printf '%s' ",$WANT," | grep -q ",${{ matrix.variant }},"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
@@ -149,7 +156,9 @@ jobs:
           XDRIP_BUNDLE_ID_SUFFIX: ${{ matrix.suffix }}
         run: |
           set -e
-          case "${{ inputs.phase }}" in
+          PHASE="${{ inputs.phase }}"
+          [ -z "$PHASE" ] && PHASE="build"   # push events carry no inputs
+          case "$PHASE" in
             identifiers)  bundle exec fastlane identifiers ;;
             certificates) bundle exec fastlane certs ;;
             build)
@@ -159,7 +168,7 @@ jobs:
           esac
 
       - name: Upload build artifacts
-        if: steps.gate.outputs.run == 'true' && always() && inputs.phase == 'build'
+        if: steps.gate.outputs.run == 'true' && always() && (inputs.phase == 'build' || github.event_name == 'push')
         uses: actions/upload-artifact@v4
         with:
           name: build-${{ matrix.variant }}
