@@ -43,13 +43,13 @@ on:
       - variants/7.3.0
 
 concurrency:
-  group: build-variants-${{ inputs.phase }}
+  group: build-variants-${{ inputs.phase || github.sha }}
   cancel-in-progress: false
 
 jobs:
   variants:
     name: ${{ inputs.phase }} · ${{ matrix.variant }}
-    runs-on: macos-15
+    runs-on: macos-26
     permissions:
       contents: write
     strategy:
