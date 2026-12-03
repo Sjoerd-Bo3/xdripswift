@@ -3,7 +3,7 @@ run-name: Populate build branches from ${{ github.event.inputs.source_ref || git
 
 # When you push your working branch, this mirrors it into three branches —
 # build/normal, build/left, build/right — each carrying its own committed
-# variant config (bundle id + app name) in xdrip/xDripOverride.xcconfig.
+# variant config (bundle id + app name) in xDrip/xDripOverride.xcconfig.
 #
 # Point one Xcode Cloud workflow at each build/* branch (Start Conditions ▸
 # Branch Changes). Pushing your source branch then auto-rebuilds all three with
@@ -68,7 +68,7 @@ jobs:
           token: ${{ secrets.GH_PAT }}
           persist-credentials: true
 
-      - name: Write variant override (xdrip/xDripOverride.xcconfig)
+      - name: Write variant override (xDrip/xDripOverride.xcconfig)
         env:
           # Reuses the existing browser-build secret for your Apple Team ID.
           TEAM: ${{ secrets.TEAMID }}
@@ -76,7 +76,7 @@ jobs:
           APP_NAME: ${{ matrix.app_name }}
         run: |
           set -e
-          FILE="xdrip/xDripOverride.xcconfig"
+          FILE="xDrip/xDripOverride.xcconfig"
           SHORT_SHA="$(git rev-parse --short HEAD)"
           {
             echo "// Auto-generated for the '${{ matrix.variant }}' Xcode Cloud build branch — do not edit by hand."
@@ -101,7 +101,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xdrip/xDripOverride.xcconfig
+          git add xDrip/xDripOverride.xcconfig
           git commit -m "build(${{ matrix.variant }}): variant config from ${{ steps.src.outputs.ref }}"
           git push -f origin HEAD:refs/heads/build/${{ matrix.variant }}
           echo "Pushed build/${{ matrix.variant }}" >> "$GITHUB_STEP_SUMMARY"

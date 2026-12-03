@@ -1,0 +1,92 @@
+"common_Ok" = "TAMAM";
+"common_cancel" = "İptal";
+"common_close" = "Kapat";
+"common_mgdl" = "mg/dL";
+"common_mmol" = "mmol/L";
+"common_bloodglucoseunit" = "Kan Şekeri Birimi";
+"common_bloodglucoseunit_short" = "KŞ Birimi";
+"common_password" = "Şifre";
+"common_default" = "Varsayılan";
+"common_high" = "YÜKSEK";
+"common_low" = "DÜŞÜK";
+"common_hour" = "saat";
+"common_hours" = "saat";
+"common_minutes" = "dak";
+"common_minute" = "dak";
+"common_day" = "gün";
+"common_days" = "gün";
+"common_landscape_showAGPChartData" = "AGP grafik verilerini göster:";
+"common_landscape_comparisonDays" = "%d gün";
+"common_landscape_comparisonNone" = "Yok";
+"common_today" = "Bugün";
+"common_week" = "hafta";
+"common_hourshort" = "sa";
+"common_dayshort" = "g";
+"common_todayshort" = "Bugün";
+"warning" ="Uyarı!";
+"update" = "Düzenle";
+"add" = "Ekle";
+"yes" = "Evet";
+"no" = "Hayır";
+"red" = "kırmızı";
+"green" = "yeşil";
+"white" = "beyaz";
+"yellow" = "sarı";
+"name" = "İsim";
+"on" = "Aç";
+"off" = "Kapa";
+"delete" = "Sil";
+"invalidValue" = "Geçersiz değer";
+"firmware" = "Donanım yazılımı";
+"hardware" = "Donanım";
+"unknown" = "Bilinmeyen";
+"sensorStatus" = "Sensör durumu";
+"invalidAccountOrPassword" = "Geçersiz hesap ya da şifre";
+"common_statistics_low" = "Düşük";
+"common_statistics_inRange" = "Hedef alanında";
+"common_statistics_high" = "Yüksek";
+"common_statistics_average" = "Ortalama";
+"common_statistics_gmiTrend" = "GMI eğilimi";
+"common_statistics_threeDay" = "3 günlük";
+"common_statistics_weekly" = "Haftalık";
+"common_statistics_daily" = "Günlük";
+"common_statistics_gmi" = "GMI";
+"common_statistics_cv" = "CV";
+"common_dontshowagain" = "Tekrar Gösterme";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// the words in tight range
+"common_statistics_inTightRange" = "Tight Range";
+
+/// the words in user range
+"common_statistics_userRange" = "User Range";
+
+// Local therapy accessibility
+"therapy.estimatedIOB" = "Tahmini aktif insülin";
+"therapy.estimatedCOB" = "Tahmini aktif karbonhidrat";
+
+/* Actions for leaving an editor with unsaved changes. */
+"common_unsavedChanges" = "Kaydedilmemiş Değişiklikler";
+"common_save" = "Kaydet";
+"common_discardChanges" = "Değişiklikleri Sil";
+"common_back" = "Geri";
+
+// Live Activity sensor warm-up
+"common_sensorWarmingUp" = "Sensör ısınıyor";
+"common_sensorWarmupUntilFormat" = "Bitiş: %@";
+"common_sensorWarmupComplete" = "Isınma tamamlandı";
+"common_sensorWaitingForReading" = "İlk ölçüm bekleniyor…";
+
+"common_statistics_a1c" = "HbA1c";
+
+"common_statistics_estimatedA1c" = "Tahmini HbA1c";
+
+/* Switch title when the surrounding screen or section identifies the feature */
+"common_enable" = "Etkinleştir";
+
+/* Status label, including Direct to Watch in Advanced Settings. */
+"common_enabled" = "Etkin";
+"common_disabled" = "Devre dışı";

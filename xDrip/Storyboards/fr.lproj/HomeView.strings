@@ -1,0 +1,271 @@
+"presnooze" = "Snooze";
+"sensor" = "Capteur";
+"calibrate" = "Calibrer";
+"lock" = "Verrouillé";
+"unlock" = "Déverrouillé";
+"screenlocktitle" = "Verrouillage d'écran activé";
+"screenlockinfo" = "Cette option maintiendra votre écran éveillé jusqu'à ce que vous changiez d'application ou sélectionniez déverrouillé.\r\n\nIl est conseillé de laisser le téléphone sur son chargeur pour éviter que la batterie ne se décharge.";
+"statusactiontitle" = "Statut";
+"scanbluetoothdeviceactiontitle" = "Scanner le transmetteur";
+"forgetbluetoothdeviceactiontitle" = "Oublier le transmetteur";
+"startsensor" = "Débuter Capteur";
+"stopsensor" = "Arrêter Capteur";
+"startsensortimeinfo" = "In the next dialogs, you will need to set the date and time the sensor was inserted. It is important that you set the date and time as correct as possible.";
+"scanbluetoothdeviceongoing" = "Scan en cours du transmetteur...";
+"bluetoothisnoton" = "Bluetooth n'est pas actif. Allumez avant le bluetooth first et retentez";
+"bluetoothIsNotAuthorized" = "Vous n'avez pas donné l'autorisation d'utiliser le Bluetooth à %@. Allez dans les réglages, trouver %@ et autorisez le Bluetooth";
+"startScanningInfo" = "Scan débuté.\n\nLaissez %@ ouvert en premier plan jusqu'à ce qu'une connexion soit faite.\n\n(Inutile de désactiver le verrouillage automatique. Ne pressez pas le bouton Home et ne verrouillez pas votre iPhone";
+"sensorstart" = "Capteur démarré";
+"notstarted" = "Non démarré";
+"notknown" = "Inconnu";
+"lastconnection" = "Dernière Connexion";
+"transmitterbatterylevel" = "Niveau de batterie (Transmitteur)";
+"ago" = "avant";
+"licenseinfo" = "This program is free software distributed under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version.\r\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY.\r\n\nSee http://www.gnu.org/licenses/gpl.txt for more details.\r\n\r\nInfo: ";
+"info" = "Informations";
+"transmitterinfo" = "Tout d'abord, allez sur l'écran Bluetooth où vous pourrez ajouter et scanner votre transmetteur.\r\n\nPuis revenir sur l'écran d'accueil pour démarrer le capteur.";
+"startsensorbeforecalibration" = "Vous ne pouvez pas calibrer tant que le capteur n'est pas démarré.";
+"theresNoCGMTransmitterActive" = "Vous ne pouvez pas calibrer tant qu'un transmetteur n'est pas disponible.";
+"theremustbeareadingbeforecalibration" = "Il est nécessaire de disposer de deux lectures de glycémie pour calibrer. Vous serez averti pour cette calibration.";
+"sensornotdetected" = "Le capteurt n'a pas été détecté. Vérifiez le positionnement de votre transmetteur à proximité du capteur.";
+"transmitternotpaired" = "Le transmetteur n'est pas appareillé avec votre iPhone. Ouvrir l'application.";
+"transmitterpairingtoolate" = "Trop tard ! Le transmetteur est déjà deconnecté. Vous devez à nouveau appareillé votre transmetteur dans quelques minutes.";
+"transmitterpairingsuccessful" = "Le transmetteur a été correctement appareillé.";
+"transmitterpairingattempttimeout" = "Le transmetteur n'a pas répondu à la demande d'appareillage.";
+"success" = "Réussi";
+"failed" = "Echec";
+"dexcomBatteryTooLow" = "La batterie du transmetteur est trop faible!";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// When user clicks stop sensor, ask confirmation
+"stopSensorConfirmation" = "Are you sure you want to stop the sensor?";
+
+/// When user needs to enter sensor code, to start firefly sensor
+"enterSensorCode" = "Scannez l’étiquette du capteur ou choisissez une photo pour lire le code du capteur.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// status info : literally 'Sensor End'
+"sensorend" = "Sensor Ends";
+
+"calibrationNotNecessary" = "Le menu calibrations manuelles n'est pas disponible si vous utilisez l'algorithme natif.\n\nPour calibrer vous pouvez passer à l'algorithme xDrip dans le menu de l'émetteur.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// nightscout is not enabled
+"nightscoutNotEnabled" = "Nightscout is disabled";
+
+/// After clicking scan button, this message will appear
+"hidingUrlForXSeconds" = "Hiding URL for %@s...";
+
+/// no sensor data is available
+"noSensorData" = "No sensor data";
+
+/// status info : literally 'Sensor Duration'
+"sensorDuration" = "Sensor Duration";
+
+/// nightscout is not enabled
+"nightscoutURLMissing" = "URL missing";
+
+/// ask the user to disconnect and reconnect the sensor
+"reconnectLibreDataSource" = "Disconnect and reconnect Libre sensor";
+
+/// username and/or password is missing for librelinkup
+"followerAccountCredentialsMissing" = "Username/password missing";
+
+/// no data source is enabled or connected
+"noDataSourceConnected" = "No CGM data source connected";
+
+"postProcessingFiveMinuteReadings" = "5-minute readings";
+"postProcessingAlgorithm" = "Algorithm";
+"sensorLifetimeRemainingFormat" = "%@ restants";
+"postProcessingAlgorithmSavitzkyGolay" = "Savitzky-Golay";
+"postProcessingAlgorithmSavitzkyGolayDescription" = "Un filtre de Hampel atténue d’abord les valeurs aberrantes isolées. Savitzky-Golay lisse ensuite la courbe en préservant la forme générale des pics et des creux.";
+
+"sensorManagementNoiseTitle" = "Bruit du capteur";
+"sensorManagementNoiseShortTerm" = "30 dernières minutes";
+"sensorManagementNoiseLongTerm" = "4 dernières heures";
+"sensorManagementNoiseCollecting" = "Collecte des données";
+"sensorManagementNoiseLow" = "Faible";
+"sensorManagementNoiseElevated" = "Élevé";
+"sensorManagementNoiseVeryHigh" = "Très élevé";
+"sensorManagementNoiseExtreme" = "Extrême";
+"sensorManagementNoiseFlatline" = "Le capteur est probablement défaillant.";
+"sensorNoiseWarningExtremeTitle" = "Bruit extrême du capteur";
+"sensorNoiseWarningPersistentTitle" = "Bruit persistant du capteur";
+"sensorNoiseWarningFlatlineTitle" = "Le signal du capteur est plat";
+"sensorNoiseHistoryTitle" = "Historique du bruit";
+"sensorNoiseHistoryCurrentTitle" = "Mesures actuelles";
+"sensorNoiseHistoryChartTitle" = "Évolution du bruit";
+"sensorNoiseHistoryRangeTitle" = "Période";
+"sensorNoiseHistoryDayRange" = "1d";
+"sensorNoiseHistoryThreeDayRange" = "3 j";
+"sensorNoiseHistoryWeekRange" = "7 j";
+"sensorNoiseHistoryAllRange" = "Tout";
+"sensorNoiseHistoryShortCompact" = "30 min";
+"sensorNoiseHistoryLongCompact" = "4 h";
+"sensorNoiseHistoryLoading" = "Création de l’historique du capteur";
+"sensorNoiseHistoryNoDataTitle" = "Pas encore assez de données de bruit";
+"sensorNoiseHistoryNoDataMessage" = "Le graphique apparaîtra après la collecte d’un nombre suffisant de mesures du capteur.";
+"sensorNoiseHistoryChartAccessibility" = "Graphique de l’historique du bruit du capteur";
+"pumpBattery" = "Batterie";
+"pumpReservoir" = "Réservoir";
+"sensorManagementSessionLifetime" = "Elapsed / Remaining";
+"sensorManagementSessionDetails" = "Session Details";
+"sensorManagementCalibrationOpenTitle" = "Calibration Details";
+"sensorManagementCGMType" = "CGM Type";
+"sensorManagementLastCalibration" = "Dernière";
+"sensorManagementStatusActive" = "Sensor Active";
+"sensorManagementStarted" = "Started";
+"sensorManagementEnds" = "Ends";
+"sensorManagementCalibrationValue" = "Valeur de calibration";
+"sensorManagementCalibrationStableTrend" = "Tendance stable";
+"sensorManagementCalibrationSlightlyLow" = "Légèrement bas";
+"sensorManagementCalibrationSlightlyHigh" = "Légèrement haut";
+"sensorManagementCalibrationNoReading" = "Aucune mesure";
+"sensorManagementCalibrationGood" = "Bon";
+"sensorManagementCalibrationNoTrend" = "Aucune tendance";
+"sensorManagementCalibrationStale" = "Obsolète";
+"sensorManagementCalibrationStable" = "Stable";
+"sensorManagementCalibrationFallingFast" = "Baisse rapide";
+"sensorManagementCalibrationFalling" = "En baisse";
+"sensorManagementCalibrationRisingFast" = "Hausse rapide";
+"sensorManagementCalibrationRising" = "En hausse";
+"sensorManagementCalibrationFlatline" = "Ligne plate";
+"sensorManagementCalibrationBG" = "Glycémie";
+"sensorManagementCalibrationRaw" = "Brut";
+"sensorManagementCalibrationSlope" = "Pente";
+"sensorManagementCalibrationIntercept" = "Ordonnée";
+"sensorManagementCalibrationReadinessBad" = "La calibration risque d’être imprécise pour le moment. Veuillez patienter.";
+"sensorManagementCalibrationReadinessCaution" = "La calibration peut être moins fiable. Il peut être préférable d’attendre.";
+"sensorManagementCalibrationReadinessGood" = "C’est le bon moment pour calibrer.";
+"sensorManagementCalibrationSafetyFooter" = "Ne calibrez que si vous savez le faire en toute sécurité.";
+"sensorManagementLargeCalibrationDifferenceWarningFormat" = "Cette calibration risque de ne pas fonctionner. Essayez de limiter chaque modification de calibration à %@ maximum à la fois.";
+"sensorHealthPersistentNoiseTitle" = "Bruit du capteur très élevé";
+"sensorHealthPersistentNoiseGuidance" = "Bruit très élevé depuis 12 heures. Envisagez de remplacer le capteur si cela continue.";
+"sensorHealthFlatlineTitle" = "Le signal du capteur est plat";
+"sensorHealthFlatlineGuidance" = "Mesures inchangées depuis 30 min. Capteur possiblement défaillant ou expiré.";
+"sensorHealthTemporaryIssueTitle" = "Problème temporaire du capteur";
+"sensorHealthTemporaryIssueGuidance" = "Problème temporaire du capteur depuis 3 heures. Vérifiez avec un lecteur et suivez les recommandations du fabricant.";
+"sensorHealthSensorFailedTitle" = "Capteur défaillant";
+"sensorHealthSensorFailedGuidance" = "Défaillance du capteur signalée. Remplacez le capteur.";
+"sensorHealthTransmitterFailedTitle" = "Défaillance du transmetteur";
+"sensorHealthTransmitterFailedGuidance" = "Défaillance du transmetteur signalée. Vérifiez-le ou remplacez-le.";
+"connectingToCGM" = "Connexion au CGM...";
+"reconnectingToCGM" = "Reconnexion au CGM...";
+
+/* Dexcom G6 sensor-label scanning */
+"scanWithCamera" = "Scanner avec l’appareil photo";
+"manuallyEnterSensorCode" = "Saisir le code manuellement";
+"dexcomG6ManualSensorCodeMessage" = "Saisissez le code d’étalonnage à quatre chiffres figurant sur l’étiquette du capteur.";
+"chooseSensorLabelPhoto" = "Choisir une photo";
+"readingSensorLabel" = "Lecture de l’étiquette du capteur...";
+"scanSensorLabel" = "Scanner l’étiquette du capteur";
+"sensorCodeScannerGuidance" = "Placez le Data Matrix dans le cadre.";
+"sensorCodeScannerTorch" = "Lampe";
+"cameraAccessRequired" = "Accès à l’appareil photo requis";
+"cameraAccessRequiredMessage" = "Autorisez l’accès à l’appareil photo dans Réglages, saisissez le code manuellement ou choisissez une photo.";
+"openSettings" = "Ouvrir Réglages";
+"cameraUnavailable" = "Appareil photo indisponible";
+"cameraUnavailableMessage" = "Saisissez le code du capteur manuellement ou choisissez une photo.";
+"sensorInformationTitle" = "Informations du capteur";
+"sensorLotNumber" = "Numéro de lot";
+"sensorSerialNumberMetadata" = "Numéro de série du capteur";
+"sensorLabelReviewFooter" = "Vérifiez votre sélection et les éventuelles informations de l’étiquette, puis touchez Continuer.";
+"sensorLabelScanFailed" = "Étiquette du capteur non lue";
+"multipleSensorLabelsFound" = "La photo contient plusieurs étiquettes de capteur. Choisissez une photo avec une seule étiquette.";
+"noSensorLabelFound" = "Aucune étiquette de capteur Dexcom G6 valide n’a été trouvée sur la photo.";
+"invalidSensorLabelFound" = "Un Data Matrix a été trouvé, mais ce n’était pas une étiquette de capteur Dexcom G6 valide.";
+"sensorLabelPhotoUnreadable" = "La photo sélectionnée n’a pas pu être lue.";
+"sensorCodeMetadata" = "Code du capteur";
+"scannedSensorLabelCode" = "Code de l’étiquette scannée";
+"noCodeSensorSessionValue" = "0000 (Session sans code)";
+"sensorCodeUnknown" = "Inconnu";
+
+"sensorManagementCalibrationInProgress" = "Calibration en cours...";
+"sensorManagementCalibrationQueued" = "En attente";
+"sensorManagementCalibrationSent" = "Envoyée, réponse en attente";
+"sensorManagementCalibrationSentShort" = "Envoyée";
+"sensorManagementCalibrationCompletedShort" = "Terminée";
+"sensorManagementCalibrationRejectedShort" = "Rejetée";
+"sensorManagementCalibrationErrorShort" = "Erreur";
+"sensorManagementCalibrationProcessing" = "Traitement en cours";
+"sensorManagementCalibrationCompletedHigh" = "Terminée, confiance élevée";
+"sensorManagementCalibrationCompletedLow" = "Terminée, confiance faible";
+"sensorManagementCalibrationRejectedFormat" = "Rejetée : %@";
+"sensorManagementCalibrationNotPermitted" = "Calibration non autorisée";
+"sensorManagementCalibrationNotPermittedNote" = "Le transmetteur n’autorise pas actuellement la calibration.";
+"sensorManagementCalibrationRejectedRange" = "Valeur hors limites";
+"sensorManagementCalibrationRejectedTime" = "Heure de calibration non valide";
+"sensorManagementCalibrationRejectedDuplicate" = "Déjà saisie";
+"sensorManagementCalibrationRejectedBounds" = "Échec du contrôle des limites";
+"sensorManagementCalibrationRejectedUnknown" = "Raison inconnue";
+"sensorManufactureDate" = "Date de fabrication";
+"sensorExpirationDate" = "Date d’expiration";
+"sensorManagementWaitingForSensorStart" = "En attente du démarrage du capteur";
+"sensorManagementTransmitterExpiredTitle" = "Émetteur expiré";
+"sensorManagementTransmitterExpiredMessage" = "Cet émetteur a expiré. Une nouvelle session de capteur ne peut pas être démarrée.";
+"sensorManagementAnubisRestartSuggestion" = "Redémarrez l’émetteur Anubis avant d’essayer de démarrer une nouvelle session de capteur.";
+"sensorManagementStatusWarmingUp" = "Préchauffage";
+"sensorCodeContinue" = "Continuer";
+"useWithoutSensorCode" = "Utiliser sans code";
+"noSensorCode" = "Sans code (0000)";
+"dexcomG7SelectSensorCodeMessage" = "Scannez l’applicateur actuel ou choisissez une photo pour lire le code d’appairage à quatre chiffres. Vérifiez le code sélectionné, puis touchez Continuer.";
+"noSensorCodeSelectedTitle" = "Continuer sans code de capteur ?";
+"noSensorCodeSelectedMessage" = "Si une session de capteur est déjà active sur le transmetteur, l’app l’utilisera avec ses exigences de calibration existantes.\n\nLe démarrage d’une nouvelle session sans code nécessite des calibrations après le préchauffage, puis régulièrement. Désactiver le rappel de calibration de l’app ne supprime pas ces exigences.";
+"showHideGlucoseChartTitle" = "Graphique";
+"manualSensorCodeEntryFooter" = "Si vous ne pouvez pas scanner l’étiquette ni utiliser une photo, saisissez le code à quatre chiffres manuellement.";
+"useWithoutSensorCodeFooter" = "Si vous ne connaissez pas le code ou souhaitez utiliser une session de capteur déjà active sur le transmetteur, choisissez Utiliser sans code.";
+
+// Glucose adjustment safety and separate curve controls
+"postProcessingAdjustment" = "Ajustement du glucose";
+"postProcessingSmoothing" = "Lissage du glucose";
+"postProcessingCurveAdjustment" = "Ajustement de la courbe";
+"postProcessingEnableGlucoseAdjustment" = "Activer l’ajustement du glucose ?";
+"postProcessingEnableCurveAdjustment" = "Activer l’ajustement de la courbe ?";
+"postProcessingEnableGlucoseSmoothing" = "Activer le lissage du glucose ?";
+"postProcessingGlucoseAdjustmentWarning" = "L’ajustement du glucose ajoute ou soustrait un décalage fixe aux mesures du capteur. Activez-le uniquement après avoir confirmé un écart constant avec des mesures capillaires lorsque le glucose est stable. Des écarts importants ou persistants peuvent indiquer un capteur peu fiable.";
+"postProcessingCurveAdjustmentWarning" = "L’ajustement de la courbe est une fonction avancée qui modifie l’échelle des valeurs de glucose. Activez-le uniquement si vous comprenez l’effet de l’échelle et de l’accentuation sur vos mesures.";
+"postProcessingGlucoseSmoothingWarning" = "Le lissage du glucose réduit les sauts, le bruit et les fluctuations des mesures du capteur, mais peut retarder ou atténuer les variations rapides du glucose. Activez-le uniquement si vous comprenez son effet sur vos mesures. Le lissage ne peut pas corriger un capteur imprécis.";
+"postProcessingLargeOffsetWarning" = "Décalage de glucose important. Vérifiez avec une mesure capillaire lorsque le glucose est stable. Des écarts importants et persistants peuvent indiquer un capteur peu fiable.";
+"postProcessingOffsetLimit" = "Le décalage dépasse le maximum de ±%@. Réduisez-le pour appliquer cet ajustement.";
+"postProcessingOffsetAccessibility" = "Décalage de glucose : %@";
+"postProcessingInvalidAdjustment" = "L’ajustement n’a pas pu être appliqué. Vérifiez le décalage et l’échelle.";
+
+"postProcessingAdjustmentUnavailableNativeCalibration" = "Le réglage du décalage et de la forme est indisponible, car ce CGM utilise son propre calibrage.";
+
+"postProcessingWarningAgreement" = "Touchez OK uniquement si vous comprenez cette fonctionnalité et acceptez de l’activer.";
+
+"postProcessingPreviousReadings" = "Lisser les mesures précédentes";
+"postProcessingPreviousReadingsFooter" = "Lisse les mesures précédentes du graphique à mesure que de nouvelles mesures arrivent. La mesure la plus récente reste inchangée.";
+"postProcessingLatestReading" = "Lisser la dernière mesure";
+"postProcessingLatestReadingFooter" = "Atténue les hausses ou les baisses inattendues de la dernière mesure de glucose à partir des mesures des 10 à 20 dernières minutes. Une fois activée, cette option agit uniquement sur la dernière mesure.";
+"postProcessingLatestReadingOff" = "Désactivé";
+"postProcessingLatestReadingDisabled" = "Lissage de la dernière mesure désactivé";
+"postProcessingLatestReadingWarning" = "Le lissage de la dernière mesure peut atténuer ou retarder l’affichage de véritables variations de glucose et modifier le moment où les alertes se déclenchent. D’autres apps peuvent afficher une valeur différente pour la même mesure.";
+
+"postProcessingOffset" = "Décalage";
+"postProcessingCurve" = "Courbe";
+"postProcessingBoth" = "Les deux";
+"postProcessingOffsetAndCurve" = "Décalage et courbe";
+"postProcessingMode" = "Mode";
+"postProcessingUnavailable" = "Indisponible";
+"postProcessingExpanded" = "Développé";
+"postProcessingCollapsed" = "Réduit";
+"postProcessingReferenceGlucose" = "Glycémie de référence";
+"postProcessingEnterReferenceGlucose" = "Saisir la glycémie de référence";
+"postProcessingDecrease" = "Diminuer : %@";
+"postProcessingIncrease" = "Augmenter : %@";
+"postProcessingLight" = "Léger";
+"postProcessingMedium" = "Moyen";
+"postProcessingStrong" = "Fort";
+"postProcessingCurveShape" = "Forme";
+"postProcessingOffsetBgCheckHint" = "Une mesure récente de glycémie recommandée";
+"postProcessingScaleBgCheckHint" = "Deux mesures récentes de glycémie recommandées";

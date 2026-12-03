@@ -1,0 +1,169 @@
+ "common_Ok" = "确认"; "common_cancel" = "取消";
+"common_mgdl" = "mg/dL";
+"common_mmol" = "mmol/L";
+"common_bloodglucoseunit" = "血糖值单位";
+"common_bloodglucoseunit_short" = "血糖单位";
+"common_password" = "密码";
+"common_default" = "默认";
+"common_high" = "高";
+"common_low" = "低";
+"common_hour" = "小时";
+"common_hours" = "小时";
+"common_minutes" = "分钟";
+"common_minute" = "分钟";
+"common_day" = "天";
+"common_week" = "周";
+"warning" ="警报 !";
+"update" = "更新";
+"add" = "添加";
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// for settings row, literally firmware
+"firmware" = "Firmware";
+
+/// for settings row, literally hardware
+"hardware" = "Hardware";
+
+/// on
+"on" = "On";
+
+/// red
+"red" = "red";
+
+/// 
+"off" = "Off";
+
+/// to show the sensor status
+"sensorStatus" = "Sensor Status";
+
+/// yellow
+"yellow" = "yellow";
+
+/// 
+"delete" = "Delete";
+
+/// literally no, without capital
+"no" = "No";
+
+/// green
+"green" = "green";
+
+/// name
+"name" = "Name";
+
+/// literally yes, without capital
+"yes" = "是";
+
+/// literally 'Cancel'
+"common_cancel" = "Cancel";
+"common_close" = "关闭";
+
+/// white
+"white" = "white";
+
+
+/// whenever invalid value is given by user somewhere in a field
+"invalidValue" = "Invalid Value";
+
+/// general usage
+"unknown" = "Unknown";
+
+/// literally 'OK'
+"common_Ok" = "OK";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// Where credentials need to be given, if either account or password is invalid (for the moment only applicable to Dexcom Share
+"invalidAccountOrPassword" = "Invalid account or password";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// the word today
+"common_todayshort" = "Today";
+
+/// the word high
+"common_statistics_high" = "High";
+
+/// phrase HbA1c
+
+/// coefficient of variation
+"common_statistics_gmiTrend" = "GMI 趋势";
+"common_statistics_threeDay" = "每3天";
+"common_statistics_weekly" = "每周";
+"common_statistics_daily" = "每天";
+"common_statistics_gmi" = "GMI";
+"common_statistics_cv" = "CV";
+
+/// the word low
+"common_statistics_low" = "Low";
+
+/// literal translation needed
+"common_days" = "days";
+"common_landscape_showAGPChartData" = "显示 AGP 图表数据：";
+"common_landscape_comparisonDays" = "%d 天";
+"common_landscape_comparisonNone" = "无";
+
+/// the word average
+"common_statistics_average" = "Average";
+
+/// literal translation needed
+"common_dayshort" = "d";
+
+/// the word today
+"common_today" = "Today";
+
+/// the words in range
+"common_statistics_inRange" = "In Range";
+
+/// literal translation needed
+"common_hourshort" = "h";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// don't show again
+"common_dontshowagain" = "Don't Show Again";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// the words in tight range
+"common_statistics_inTightRange" = "Tight Range";
+
+/// the words in user range
+"common_statistics_userRange" = "User Range";
+
+// Local therapy accessibility
+"therapy.estimatedIOB" = "估算的活性胰岛素";
+"therapy.estimatedCOB" = "估算的活性碳水化合物";
+
+/* Actions for leaving an editor with unsaved changes. */
+"common_unsavedChanges" = "未保存的更改";
+"common_save" = "保存";
+"common_discardChanges" = "放弃更改";
+"common_back" = "返回";
+
+// Live Activity sensor warm-up
+"common_sensorWarmingUp" = "传感器预热中";
+"common_sensorWarmupUntilFormat" = "至 %@";
+"common_sensorWarmupComplete" = "预热完成";
+"common_sensorWaitingForReading" = "等待首次读数…";
+
+"common_statistics_a1c" = "HbA1c";
+
+"common_statistics_estimatedA1c" = "估算 HbA1c";
+
+/* Switch title when the surrounding screen or section identifies the feature */
+"common_enable" = "启用";
+
+/* Status label, including Direct to Watch in Advanced Settings. */
+"common_enabled" = "已启用";
+"common_disabled" = "已禁用";

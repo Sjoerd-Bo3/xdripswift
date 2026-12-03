@@ -38,7 +38,7 @@ variants — pick one.
 
 A GitHub Action — `.github/workflows/populate_build_branches.yml` — mirrors your
 working branch into three branches each time you push, baking the variant config
-into a committed `xdrip/xDripOverride.xcconfig`:
+into a committed `xDrip/xDripOverride.xcconfig`:
 
 | Build branch   | Bundle id                      | App name |
 | -------------- | ------------------------------ | -------- |
@@ -75,7 +75,7 @@ these into the build config:
 
 `XDRIP_DEVELOPMENT_TEAM` is your 10-character Team ID (Apple Developer ▸
 Membership). The two options don't conflict: the branch-committed
-`xdrip/xDripOverride.xcconfig` is applied first, and `ci_post_clone.sh` only
+`xDrip/xDripOverride.xcconfig` is applied first, and `ci_post_clone.sh` only
 overrides values when its env vars are actually set.
 
 ### App-group note (shared container)
