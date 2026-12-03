@@ -1,0 +1,331 @@
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// for home view, Info how to start : set transmitter and id, then go back to home screen, start scanning
+"transmitterinfo" = "First go to the Bluetooth screen where you can add and scan for your transmitter.\r\n\nThen come back to the Home screen and start your sensor.";
+
+/// After clicking scan button, this message will appear
+"startScanningInfo" = "Scanning Started.\n\nKeep %@ open in the foreground until a connection is made.\n\n(There's no need to turn off Auto-Lock. Just don't press the home button and don't lock your iPhone)";
+
+/// status info : literally 'Transmitter Battery Level', shows the battery level
+"transmitterbatterylevel" = "Transmitter Battery Level";
+
+/// for home view, title of pop up that gives info about how to select the transmitter. Simply the word Info
+"info" = "Please Read";
+
+/// Text in button on home screen
+"calibrate" = "Calibrate";
+
+/// If transmitter needs pairing, user needs to click the notification
+"transmitternotpaired" = "The Transmitter is not paired with this iPhone. Open the application.";
+
+/// when user manually starts scanning, this is the message that scanning is ongoing
+"scanbluetoothdeviceongoing" = "Scanning for Transmitter...";
+
+/// when user clicks transmitterButton, this is the action to start scanning
+"scanbluetoothdeviceactiontitle" = "Scan for Transmitter";
+
+/// for home view, where it say how old the reading is, 'x minutes ago', literaly translation of 'ago'
+"ago" = "ago";
+
+/// when user starts scanning for bluetooth device, but bluetooth is not authorized
+"bluetoothIsNotAuthorized" = "You did not give bluetooth permission for %@. Go to the settings, find the %@ app, and enable Bluetooth.";
+
+/// for home view, license info
+"licenseinfo" = "This program is free software distributed under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version.\r\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY.\r\n\nSee http://www.gnu.org/licenses/gpl.txt for more details.\r\n\r\nInfo: ";
+
+/// To give info to user that the transmitter pairing requeset timed out
+"transmitterpairingattempttimeout" = "Transmitter did not reply to pairing request.";
+
+/// for home view, user clicks calibrate but there's no sensor started yet
+"startsensorbeforecalibration" = "You cannot calibrate unless you have started a sensor.";
+
+/// Text in button on home screen
+"presnooze" = "Snooze";
+
+/// for home view, user clicks calibrate but there's no reading yet
+"theremustbeareadingbeforecalibration" = "There must be at least two readings before you can calibrate. You will be requested to calibrate as soon as there is another reading.";
+
+/// status info : literally 'Sensor Start'
+"sensorstart" = "Sensor Started";
+
+/// To give info to user that the transmitter is successfully paired
+"transmitterpairingsuccessful" = "The Transmitter was successfully paired.";
+
+/// When user has no CGM transmitter created with 'Always connect', and tries to calibrate, then this message is shown
+"theresNoCGMTransmitterActive" = "You cannot calibrate unless you have a transmitter connected.";
+
+/// for home view, miaomiao doesn't detect a sensor
+"sensornotdetected" = "The sensor was not detected. Check if the Transmitter is correctly placed on the sensor.";
+
+/// If transmitter needs pairing, a notification was fired, user clicked it more than 60 seconds later, which is too late
+"transmitterpairingtoolate" = "Too late! The Transmitter has already been disconnected. You should get a new pairing request in a few minutes.";
+
+/// Literally 'Sensor', used as name in the button in the home screen, but also in text in pop ups
+"sensor" = "Sensor";
+
+/// status info : literally 'not known', used if transmitter name is not known
+"notknown" = "Not Known";
+
+/// when user clicks transmitterButton, this is the first action, to show the status
+"statusactiontitle" = "Status";
+
+/// To give result about transitter result in notification body, successful
+"success" = "Success";
+
+/// when user clicks transmitterButton, this is the action to stop the sensor
+"stopsensor" = "Stop Sensor";
+
+/// when user manually starts sensor, this is the message that explains that time should be correct
+"startsensortimeinfo" = "In the next dialogs, you will need to set the date and time the sensor was inserted. It is important that you set the date and time as correct as possible.";
+
+/// when user clicks transmitterButton, this is the action to forget the device, so that user can scan for a new device, in case user switches device
+"forgetbluetoothdeviceactiontitle" = "Forget Transmitter";
+
+/// when user starts scanning but bluetooth is not on
+"bluetoothisnoton" = "Bluetooth is not on. Switch on bluetooth first and then try again.";
+
+/// when user clicks transmitterButton, this is the action to start the sensor
+"startsensor" = "Start Sensor";
+
+/// Error message in case Dexcom G5 (and G6?) battery is too low. This is deteced by wrong G5 values 2096896
+"dexcomBatteryTooLow" = "The Transmitter battery is too low!";
+
+/// status info : literally 'not started', used if sensor is not started
+"notstarted" = "Not Started";
+
+/// To give result about transitter result in notification body, failed
+"failed" = "Failed";
+
+/// status info : literally 'Last connection', shows when the last connection to a transmitter occured
+"lastconnection" = "Last Connection";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// Text in button on home screen
+"unlock" = "Unlock";
+
+/// Text in button on home screen
+"lock" = "Lock";
+
+/// Screen Lock Title
+"screenlocktitle" = "Screen Lock Enabled";
+
+/// Info message to explain screen lock function
+"screenlockinfo" = "This will keep the screen awake until you move to another app or click Unlock.\r\n\nIt is recommended that you keep the phone plugged into a charger to prevent battery drain.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// When user clicks stop sensor, ask confirmation
+"stopSensorConfirmation" = "Are you sure you want to stop the sensor?";
+
+/// When user needs to enter sensor code, to start firefly sensor
+"enterSensorCode" = "Optično preberite nalepko senzorja ali izberite fotografijo, da preberete kodo senzorja.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// status info : literally 'Sensor End'
+"sensorend" = "Sensor Ends";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// if web oop enabled, and also if transmitter supports this, user clicks calibrate button, but calibration is not possible
+"calibrationNotNecessary" = "When using the native transmitter algorithm, manual calibration is not available.\n\nIf you want to calibrate, you can switch to the xDrip algorithm in the transmitter screen (if available).";
+
+/// nightscout is not enabled
+"nightscoutNotEnabled" = "Nightscout is disabled";
+
+/// After clicking scan button, this message will appear
+"hidingUrlForXSeconds" = "Hiding URL for %@s...";
+
+/// no sensor data is available
+"noSensorData" = "No sensor data";
+
+/// status info : literally 'Sensor Duration'
+"sensorDuration" = "Sensor Duration";
+
+/// nightscout is not enabled
+"nightscoutURLMissing" = "URL missing";
+
+/// ask the user to disconnect and reconnect the sensor
+"reconnectLibreDataSource" = "Disconnect and reconnect Libre sensor";
+
+/// username and/or password is missing for librelinkup
+"followerAccountCredentialsMissing" = "Username/password missing";
+
+/// no data source is enabled or connected
+"noDataSourceConnected" = "No CGM data source connected";
+
+"postProcessingFiveMinuteReadings" = "5-minute readings";
+"postProcessingAlgorithm" = "Algorithm";
+"sensorLifetimeRemainingFormat" = "Preostalo %@";
+"postProcessingAlgorithmSavitzkyGolay" = "Savitzky-Golay";
+"postProcessingAlgorithmSavitzkyGolayDescription" = "Hampelov filter najprej ublaži posamezne odstopajoče vrednosti. Nato Savitzky-Golay zgladi krivuljo in ohrani splošno obliko vrhov in dolin.";
+
+"sensorManagementNoiseTitle" = "Šum senzorja";
+"sensorManagementNoiseShortTerm" = "Zadnjih 30 minut";
+"sensorManagementNoiseLongTerm" = "Zadnje 4 ure";
+"sensorManagementNoiseCollecting" = "Zbiranje podatkov";
+"sensorManagementNoiseLow" = "Nizek";
+"sensorManagementNoiseElevated" = "Povišan";
+"sensorManagementNoiseVeryHigh" = "Zelo visok";
+"sensorManagementNoiseExtreme" = "Ekstremen";
+"sensorManagementNoiseFlatline" = "Senzor je verjetno odpovedal.";
+"sensorNoiseWarningExtremeTitle" = "Ekstremen šum senzorja";
+"sensorNoiseWarningPersistentTitle" = "Vztrajen šum senzorja";
+"sensorNoiseWarningFlatlineTitle" = "Signal senzorja je raven";
+"sensorNoiseHistoryTitle" = "Zgodovina šuma";
+"sensorNoiseHistoryCurrentTitle" = "Trenutne meritve";
+"sensorNoiseHistoryChartTitle" = "Šum skozi čas";
+"sensorNoiseHistoryRangeTitle" = "Časovni obseg";
+"sensorNoiseHistoryDayRange" = "1d";
+"sensorNoiseHistoryThreeDayRange" = "3d";
+"sensorNoiseHistoryWeekRange" = "7d";
+"sensorNoiseHistoryAllRange" = "Vse";
+"sensorNoiseHistoryShortCompact" = "30 min";
+"sensorNoiseHistoryLongCompact" = "4 h";
+"sensorNoiseHistoryLoading" = "Ustvarjanje zgodovine senzorja";
+"sensorNoiseHistoryNoDataTitle" = "Podatkov o šumu še ni dovolj";
+"sensorNoiseHistoryNoDataMessage" = "Graf se bo prikazal, ko bo zbranih dovolj odčitkov senzorja.";
+"sensorNoiseHistoryChartAccessibility" = "Graf zgodovine šuma senzorja";
+"pumpBattery" = "Baterija";
+"pumpReservoir" = "Rezervoar";
+"sensorManagementSessionLifetime" = "Elapsed / Remaining";
+"sensorManagementSessionDetails" = "Session Details";
+"sensorManagementCalibrationOpenTitle" = "Calibration Details";
+"sensorManagementCGMType" = "CGM Type";
+"sensorManagementLastCalibration" = "Zadnja";
+"sensorManagementStatusActive" = "Sensor Active";
+"sensorManagementStarted" = "Started";
+"sensorManagementEnds" = "Ends";
+"sensorHealthPersistentNoiseTitle" = "Zelo visok šum senzorja";
+"sensorHealthPersistentNoiseGuidance" = "Zelo visok šum že 12 ur. Če se nadaljuje, razmislite o zamenjavi senzorja.";
+"sensorHealthFlatlineTitle" = "Signal senzorja je raven";
+"sensorHealthFlatlineGuidance" = "Odčitki nespremenjeni 30 min. Senzor je morda odpovedal ali potekel.";
+"sensorHealthTemporaryIssueTitle" = "Začasna težava s senzorjem";
+"sensorHealthTemporaryIssueGuidance" = "Začasna težava s senzorjem že 3 ure. Preverite z merilnikom in upoštevajte navodila proizvajalca.";
+"sensorHealthSensorFailedTitle" = "Senzor je odpovedal";
+"sensorHealthSensorFailedGuidance" = "Sporočena je odpoved senzorja. Zamenjajte senzor.";
+"sensorHealthTransmitterFailedTitle" = "Odpoved oddajnika";
+"sensorHealthTransmitterFailedGuidance" = "Sporočena je odpoved oddajnika. Preverite ga ali ga zamenjajte.";
+"connectingToCGM" = "Povezovanje s CGM...";
+"reconnectingToCGM" = "Ponovno povezovanje s CGM...";
+
+/* Dexcom G6 sensor-label scanning */
+"scanWithCamera" = "Skeniraj s kamero";
+"manuallyEnterSensorCode" = "Ročno vnesite kodo";
+"dexcomG6ManualSensorCodeMessage" = "Vnesite štirimestno kalibracijsko kodo z nalepke senzorja.";
+"chooseSensorLabelPhoto" = "Izberi fotografijo";
+"readingSensorLabel" = "Branje oznake senzorja...";
+"scanSensorLabel" = "Skeniraj oznako senzorja";
+"sensorCodeScannerGuidance" = "Postavite Data Matrix znotraj okvirja.";
+"sensorCodeScannerTorch" = "Svetilka";
+"cameraAccessRequired" = "Potreben je dostop do kamere";
+"cameraAccessRequiredMessage" = "Dovolite dostop do kamere v Nastavitvah, ročno vnesite kodo ali izberite fotografijo.";
+"openSettings" = "Odpri Nastavitve";
+"cameraUnavailable" = "Kamera ni na voljo";
+"cameraUnavailableMessage" = "Ročno vnesite kodo senzorja ali izberite fotografijo.";
+"sensorInformationTitle" = "Podatki o senzorju";
+"sensorLotNumber" = "Številka serije";
+"sensorSerialNumberMetadata" = "Serijska številka senzorja";
+"sensorLabelReviewFooter" = "Preverite svojo izbiro in morebitne podatke z nalepke ter tapnite Nadaljuj.";
+"sensorLabelScanFailed" = "Oznaka senzorja ni prebrana";
+"multipleSensorLabelsFound" = "Fotografija vsebuje več kot eno oznako senzorja. Izberite fotografijo z eno oznako.";
+"noSensorLabelFound" = "Na fotografiji ni bila najdena veljavna oznaka senzorja Dexcom G6.";
+"invalidSensorLabelFound" = "Najdena je bila koda Data Matrix, vendar ni bila veljavna oznaka senzorja Dexcom G6.";
+"sensorLabelPhotoUnreadable" = "Izbrane fotografije ni bilo mogoče prebrati.";
+"sensorCodeMetadata" = "Koda senzorja";
+"scannedSensorLabelCode" = "Koda skenirane oznake";
+"noCodeSensorSessionValue" = "0000 (Seja brez kode)";
+"sensorCodeUnknown" = "Neznano";
+
+"sensorManagementCalibrationInProgress" = "Umerjanje poteka...";
+"sensorManagementCalibrationQueued" = "V čakalni vrsti";
+"sensorManagementCalibrationSent" = "Poslano, čakanje na odgovor";
+"sensorManagementCalibrationSentShort" = "Poslano";
+"sensorManagementCalibrationCompletedShort" = "Dokončano";
+"sensorManagementCalibrationRejectedShort" = "Zavrnjeno";
+"sensorManagementCalibrationErrorShort" = "Napaka";
+"sensorManagementCalibrationProcessing" = "Obdelava";
+"sensorManagementCalibrationCompletedHigh" = "Dokončano, visoka zanesljivost";
+"sensorManagementCalibrationCompletedLow" = "Dokončano, nizka zanesljivost";
+"sensorManagementCalibrationRejectedFormat" = "Zavrnjeno: %@";
+"sensorManagementCalibrationNotPermitted" = "Umerjanje ni dovoljeno";
+"sensorManagementCalibrationNotPermittedNote" = "Oddajnik trenutno ne dovoljuje umerjanja.";
+"sensorManagementCalibrationRejectedRange" = "Vrednost zunaj območja";
+"sensorManagementCalibrationRejectedTime" = "Neveljaven čas umerjanja";
+"sensorManagementCalibrationRejectedDuplicate" = "Že vneseno";
+"sensorManagementCalibrationRejectedBounds" = "Preverjanje meja ni uspelo";
+"sensorManagementCalibrationRejectedUnknown" = "Neznan razlog";
+"sensorManufactureDate" = "Datum izdelave";
+"sensorExpirationDate" = "Rok uporabe";
+"sensorManagementWaitingForSensorStart" = "Čakanje na zagon senzorja";
+"sensorManagementTransmitterExpiredTitle" = "Oddajnik je potekel";
+"sensorManagementTransmitterExpiredMessage" = "Temu oddajniku je potekla življenjska doba. Nove seje senzorja ni mogoče začeti.";
+"sensorManagementAnubisRestartSuggestion" = "Znova zaženite oddajnik Anubis, preden poskusite začeti novo sejo senzorja.";
+"sensorManagementStatusWarmingUp" = "Ogrevanje";
+"sensorCodeContinue" = "Nadaljuj";
+"useWithoutSensorCode" = "Uporabi brez kode";
+"noSensorCode" = "Brez kode (0000)";
+"dexcomG7SelectSensorCodeMessage" = "Optično preberite trenutni aplikator ali izberite fotografijo, da preberete štirimestno kodo za seznanjanje. Preverite izbrano kodo in tapnite Nadaljuj.";
+"noSensorCodeSelectedTitle" = "Nadaljujem brez kode senzorja?";
+"noSensorCodeSelectedMessage" = "Če na oddajniku že poteka seja senzorja, bo aplikacija uporabila to sejo z njenimi obstoječimi zahtevami za umerjanje.\n\nZačetek nove seje brez kode zahteva umerjanje po ogrevanju in nato v rednih presledkih. Izklop opomnika za umerjanje v aplikaciji teh zahtev ne odpravi.";
+"showHideGlucoseChartTitle" = "Graf";
+"manualSensorCodeEntryFooter" = "Če ne morete optično prebrati nalepke ali uporabiti fotografije, štirimestno kodo vnesite ročno.";
+"useWithoutSensorCodeFooter" = "Če kode nimate ali želite uporabiti sejo senzorja, ki že poteka na oddajniku, izberite Uporabi brez kode.";
+
+// Glucose adjustment safety and separate curve controls
+"postProcessingAdjustment" = "Prilagoditev glukoze";
+"postProcessingSmoothing" = "Glajenje glukoze";
+"postProcessingCurveAdjustment" = "Prilagoditev krivulje";
+"postProcessingEnableGlucoseAdjustment" = "Omogočim prilagoditev glukoze?";
+"postProcessingEnableCurveAdjustment" = "Omogočim prilagoditev krivulje?";
+"postProcessingEnableGlucoseSmoothing" = "Omogočim glajenje glukoze?";
+"postProcessingGlucoseAdjustmentWarning" = "Prilagoditev glukoze odčitkom senzorja prišteje ali odšteje stalen odmik. Omogočite jo šele po potrditvi stalne razlike glede na meritve iz prsta, ko je glukoza stabilna. Velike ali trajne razlike lahko pomenijo nezanesljiv senzor.";
+"postProcessingCurveAdjustmentWarning" = "Prilagoditev krivulje je napredna funkcija, ki spremeni skaliranje vrednosti glukoze. Omogočite jo le, če razumete, kako merilo in poudarek vplivata na odčitke.";
+"postProcessingGlucoseSmoothingWarning" = "Glajenje glukoze zmanjša skoke, šum in nihanja v odčitkih senzorja, vendar lahko zakasni ali ublaži hitre spremembe glukoze. Omogočite ga le, če razumete vpliv na odčitke. Glajenje ne more popraviti nenatančnega senzorja.";
+"postProcessingLargeOffsetWarning" = "Velik odmik glukoze. Preverite z meritvijo iz prsta, ko je glukoza stabilna. Trajne velike razlike lahko pomenijo nezanesljiv senzor.";
+"postProcessingOffsetLimit" = "Odmik presega največjo vrednost ±%@. Zmanjšajte odmik, da uporabite prilagoditev.";
+"postProcessingOffsetAccessibility" = "Odmik glukoze: %@";
+"postProcessingInvalidAdjustment" = "Prilagoditve ni bilo mogoče uporabiti. Preverite odmik in merilo.";
+
+"postProcessingAdjustmentUnavailableNativeCalibration" = "Prilagajanje odmika in oblike ni na voljo, ker ta CGM uporablja lastno kalibracijo.";
+
+"postProcessingWarningAgreement" = "Tapnite V redu samo, če razumete to funkcijo in se strinjate, da jo omogočite.";
+
+"postProcessingPreviousReadings" = "Glajenje prejšnjih meritev";
+"postProcessingPreviousReadingsFooter" = "Zgladi prejšnje meritve na grafu, ko prispejo nove. Najnovejša meritev ostane nespremenjena.";
+"postProcessingLatestReading" = "Glajenje najnovejše meritve";
+"postProcessingLatestReadingFooter" = "Ublaži nepričakovane poraste ali padce najnovejše meritve glukoze na podlagi meritev zadnjih 10–20 minut. Ko je možnost vklopljena, vpliva samo na najnovejšo meritev.";
+"postProcessingLatestReadingOff" = "Izklopljeno";
+"postProcessingLatestReadingDisabled" = "Glajenje najnovejše meritve je izklopljeno";
+"postProcessingLatestReadingWarning" = "Glajenje najnovejše meritve lahko ublaži ali zakasni prikaz dejanskih sprememb glukoze ter vpliva na čas sprožitve opozoril. Druge aplikacije lahko za isto meritev pokažejo drugačno vrednost.";
+
+"postProcessingOffset" = "Odmik";
+"postProcessingCurve" = "Krivulja";
+"postProcessingBoth" = "Oboje";
+"postProcessingOffsetAndCurve" = "Odmik in krivulja";
+"postProcessingMode" = "Način";
+"postProcessingUnavailable" = "Ni na voljo";
+"postProcessingExpanded" = "Razširjeno";
+"postProcessingCollapsed" = "Strnjeno";
+"postProcessingReferenceGlucose" = "Referenčna glukoza";
+"postProcessingEnterReferenceGlucose" = "Vnesi referenčno glukozo";
+"postProcessingDecrease" = "Zmanjšaj: %@";
+"postProcessingIncrease" = "Povečaj: %@";
+"postProcessingLight" = "Rahlo";
+"postProcessingMedium" = "Srednje";
+"postProcessingStrong" = "Močno";
+"postProcessingCurveShape" = "Oblika";
+"postProcessingOffsetBgCheckHint" = "Priporočena je ena nedavna meritev krvnega sladkorja";
+"postProcessingScaleBgCheckHint" = "Priporočeni sta dve nedavni meritvi krvnega sladkorja";

@@ -1,0 +1,331 @@
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// for home view, Info how to start : set transmitter and id, then go back to home screen, start scanning
+"transmitterinfo" = "First go to the Bluetooth screen where you can add and scan for your transmitter.\r\n\nThen come back to the Home screen and start your sensor.";
+
+/// After clicking scan button, this message will appear
+"startScanningInfo" = "Scanning Started.\n\nKeep %@ open in the foreground until a connection is made.\n\n(There's no need to turn off Auto-Lock. Just don't press the home button and don't lock your iPhone)";
+
+/// status info : literally 'Transmitter Battery Level', shows the battery level
+"transmitterbatterylevel" = "Transmitter Battery Level";
+
+/// for home view, title of pop up that gives info about how to select the transmitter. Simply the word Info
+"info" = "Please Read";
+
+/// Text in button on home screen
+"calibrate" = "Calibrate";
+
+/// If transmitter needs pairing, user needs to click the notification
+"transmitternotpaired" = "The Transmitter is not paired with this iPhone. Open the application.";
+
+/// when user manually starts scanning, this is the message that scanning is ongoing
+"scanbluetoothdeviceongoing" = "Scanning for Transmitter...";
+
+/// when user clicks transmitterButton, this is the action to start scanning
+"scanbluetoothdeviceactiontitle" = "Scan for Transmitter";
+
+/// for home view, where it say how old the reading is, 'x minutes ago', literaly translation of 'ago'
+"ago" = "ago";
+
+/// when user starts scanning for bluetooth device, but bluetooth is not authorized
+"bluetoothIsNotAuthorized" = "You did not give bluetooth permission for %@. Go to the settings, find the %@ app, and enable Bluetooth.";
+
+/// for home view, license info
+"licenseinfo" = "This program is free software distributed under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version.\r\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY.\r\n\nSee http://www.gnu.org/licenses/gpl.txt for more details.\r\n\r\nInfo: ";
+
+/// To give info to user that the transmitter pairing requeset timed out
+"transmitterpairingattempttimeout" = "Transmitter did not reply to pairing request.";
+
+/// for home view, user clicks calibrate but there's no sensor started yet
+"startsensorbeforecalibration" = "You cannot calibrate unless you have started a sensor.";
+
+/// Text in button on home screen
+"presnooze" = "Snooze";
+
+/// for home view, user clicks calibrate but there's no reading yet
+"theremustbeareadingbeforecalibration" = "There must be at least two readings before you can calibrate. You will be requested to calibrate as soon as there is another reading.";
+
+/// status info : literally 'Sensor Start'
+"sensorstart" = "Sensor Started";
+
+/// To give info to user that the transmitter is successfully paired
+"transmitterpairingsuccessful" = "The Transmitter was successfully paired.";
+
+/// When user has no CGM transmitter created with 'Always connect', and tries to calibrate, then this message is shown
+"theresNoCGMTransmitterActive" = "You cannot calibrate unless you have a transmitter connected.";
+
+/// for home view, miaomiao doesn't detect a sensor
+"sensornotdetected" = "The sensor was not detected. Check if the Transmitter is correctly placed on the sensor.";
+
+/// If transmitter needs pairing, a notification was fired, user clicked it more than 60 seconds later, which is too late
+"transmitterpairingtoolate" = "Too late! The Transmitter has already been disconnected. You should get a new pairing request in a few minutes.";
+
+/// Literally 'Sensor', used as name in the button in the home screen, but also in text in pop ups
+"sensor" = "Sensor";
+
+/// status info : literally 'not known', used if transmitter name is not known
+"notknown" = "Not Known";
+
+/// when user clicks transmitterButton, this is the first action, to show the status
+"statusactiontitle" = "Status";
+
+/// To give result about transitter result in notification body, successful
+"success" = "Success";
+
+/// when user clicks transmitterButton, this is the action to stop the sensor
+"stopsensor" = "Stop Sensor";
+
+/// when user manually starts sensor, this is the message that explains that time should be correct
+"startsensortimeinfo" = "In the next dialogs, you will need to set the date and time the sensor was inserted. It is important that you set the date and time as correct as possible.";
+
+/// when user clicks transmitterButton, this is the action to forget the device, so that user can scan for a new device, in case user switches device
+"forgetbluetoothdeviceactiontitle" = "Forget Transmitter";
+
+/// when user starts scanning but bluetooth is not on
+"bluetoothisnoton" = "Bluetooth is not on. Switch on bluetooth first and then try again.";
+
+/// when user clicks transmitterButton, this is the action to start the sensor
+"startsensor" = "Start Sensor";
+
+/// Error message in case Dexcom G5 (and G6?) battery is too low. This is deteced by wrong G5 values 2096896
+"dexcomBatteryTooLow" = "The Transmitter battery is too low!";
+
+/// status info : literally 'not started', used if sensor is not started
+"notstarted" = "Not Started";
+
+/// To give result about transitter result in notification body, failed
+"failed" = "Failed";
+
+/// status info : literally 'Last connection', shows when the last connection to a transmitter occured
+"lastconnection" = "Last Connection";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// Text in button on home screen
+"unlock" = "Unlock";
+
+/// Text in button on home screen
+"lock" = "Lock";
+
+/// Screen Lock Title
+"screenlocktitle" = "Screen Lock Enabled";
+
+/// Info message to explain screen lock function
+"screenlockinfo" = "This will keep the screen awake until you move to another app or click Unlock.\r\n\nIt is recommended that you keep the phone plugged into a charger to prevent battery drain.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// When user clicks stop sensor, ask confirmation
+"stopSensorConfirmation" = "Are you sure you want to stop the sensor?";
+
+/// When user needs to enter sensor code, to start firefly sensor
+"enterSensorCode" = "Zeskanuj etykietę sensora lub wybierz zdjęcie, aby odczytać kod sensora.";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// status info : literally 'Sensor End'
+"sensorend" = "Sensor Ends";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// if web oop enabled, and also if transmitter supports this, user clicks calibrate button, but calibration is not possible
+"calibrationNotNecessary" = "When using the native transmitter algorithm, manual calibration is not available.\n\nIf you want to calibrate, you can switch to the xDrip algorithm in the transmitter screen (if available).";
+
+/// nightscout is not enabled
+"nightscoutNotEnabled" = "Nightscout is disabled";
+
+/// After clicking scan button, this message will appear
+"hidingUrlForXSeconds" = "Hiding URL for %@s...";
+
+/// no sensor data is available
+"noSensorData" = "No sensor data";
+
+/// status info : literally 'Sensor Duration'
+"sensorDuration" = "Sensor Duration";
+
+/// nightscout is not enabled
+"nightscoutURLMissing" = "URL missing";
+
+/// ask the user to disconnect and reconnect the sensor
+"reconnectLibreDataSource" = "Disconnect and reconnect Libre sensor";
+
+/// username and/or password is missing for librelinkup
+"followerAccountCredentialsMissing" = "Username/password missing";
+
+/// no data source is enabled or connected
+"noDataSourceConnected" = "No CGM data source connected";
+
+"postProcessingFiveMinuteReadings" = "5-minute readings";
+"postProcessingAlgorithm" = "Algorithm";
+"sensorLifetimeRemainingFormat" = "Pozostało %@";
+"postProcessingAlgorithmSavitzkyGolay" = "Savitzky-Golay";
+"postProcessingAlgorithmSavitzkyGolayDescription" = "Filtr Hampela najpierw ogranicza wpływ pojedynczych wartości odstających. Następnie filtr Savitzky’ego-Golaya wygładza krzywą, zachowując ogólny kształt jej szczytów i dolin.";
+
+"sensorManagementNoiseTitle" = "Szum sensora";
+"sensorManagementNoiseShortTerm" = "Ostatnie 30 minut";
+"sensorManagementNoiseLongTerm" = "Ostatnie 4 godziny";
+"sensorManagementNoiseCollecting" = "Zbieranie danych";
+"sensorManagementNoiseLow" = "Niski";
+"sensorManagementNoiseElevated" = "Podwyższony";
+"sensorManagementNoiseVeryHigh" = "Bardzo wysoki";
+"sensorManagementNoiseExtreme" = "Ekstremalny";
+"sensorManagementNoiseFlatline" = "Sensor prawdopodobnie uległ awarii.";
+"sensorNoiseWarningExtremeTitle" = "Ekstremalny szum sensora";
+"sensorNoiseWarningPersistentTitle" = "Utrzymujący się szum sensora";
+"sensorNoiseWarningFlatlineTitle" = "Sygnał sensora jest płaski";
+"sensorNoiseHistoryTitle" = "Historia szumu";
+"sensorNoiseHistoryCurrentTitle" = "Bieżące pomiary";
+"sensorNoiseHistoryChartTitle" = "Szum w czasie";
+"sensorNoiseHistoryRangeTitle" = "Zakres czasu";
+"sensorNoiseHistoryDayRange" = "1d";
+"sensorNoiseHistoryThreeDayRange" = "3 dni";
+"sensorNoiseHistoryWeekRange" = "7 dni";
+"sensorNoiseHistoryAllRange" = "Wszystko";
+"sensorNoiseHistoryShortCompact" = "30 min";
+"sensorNoiseHistoryLongCompact" = "4 godz.";
+"sensorNoiseHistoryLoading" = "Tworzenie historii sensora";
+"sensorNoiseHistoryNoDataTitle" = "Za mało danych o szumie";
+"sensorNoiseHistoryNoDataMessage" = "Wykres pojawi się po zebraniu wystarczającej liczby odczytów sensora.";
+"sensorNoiseHistoryChartAccessibility" = "Wykres historii szumu sensora";
+"pumpBattery" = "Bateria";
+"pumpReservoir" = "Zbiornik";
+"sensorManagementSessionLifetime" = "Elapsed / Remaining";
+"sensorManagementSessionDetails" = "Session Details";
+"sensorManagementCalibrationOpenTitle" = "Calibration Details";
+"sensorManagementCGMType" = "CGM Type";
+"sensorManagementLastCalibration" = "Ostatnia";
+"sensorManagementStatusActive" = "Sensor Active";
+"sensorManagementStarted" = "Started";
+"sensorManagementEnds" = "Ends";
+"sensorHealthPersistentNoiseTitle" = "Bardzo wysoki szum sensora";
+"sensorHealthPersistentNoiseGuidance" = "Bardzo wysoki szum od 12 godzin. Rozważ wymianę sensora, jeśli problem nie ustąpi.";
+"sensorHealthFlatlineTitle" = "Sygnał sensora jest płaski";
+"sensorHealthFlatlineGuidance" = "Brak zmian od 30 min. Możliwa awaria lub wygaśnięcie sensora.";
+"sensorHealthTemporaryIssueTitle" = "Tymczasowy problem z sensorem";
+"sensorHealthTemporaryIssueGuidance" = "Tymczasowy problem z sensorem od 3 godzin. Sprawdź glukometrem i postępuj zgodnie z zaleceniami producenta.";
+"sensorHealthSensorFailedTitle" = "Awaria sensora";
+"sensorHealthSensorFailedGuidance" = "Zgłoszono awarię sensora. Wymień sensor.";
+"sensorHealthTransmitterFailedTitle" = "Awaria nadajnika";
+"sensorHealthTransmitterFailedGuidance" = "Zgłoszono awarię nadajnika. Sprawdź go lub wymień.";
+"connectingToCGM" = "Łączenie z CGM...";
+"reconnectingToCGM" = "Ponowne łączenie z CGM...";
+
+/* Dexcom G6 sensor-label scanning */
+"scanWithCamera" = "Skanuj aparatem";
+"manuallyEnterSensorCode" = "Wprowadź kod ręcznie";
+"dexcomG6ManualSensorCodeMessage" = "Wprowadź czterocyfrowy kod kalibracyjny z etykiety sensora.";
+"chooseSensorLabelPhoto" = "Wybierz zdjęcie";
+"readingSensorLabel" = "Odczytywanie etykiety sensora...";
+"scanSensorLabel" = "Skanuj etykietę sensora";
+"sensorCodeScannerGuidance" = "Umieść Data Matrix wewnątrz ramki.";
+"sensorCodeScannerTorch" = "Latarka";
+"cameraAccessRequired" = "Wymagany dostęp do aparatu";
+"cameraAccessRequiredMessage" = "Zezwól na dostęp do aparatu w Ustawieniach, wpisz kod ręcznie lub wybierz zdjęcie.";
+"openSettings" = "Otwórz Ustawienia";
+"cameraUnavailable" = "Aparat niedostępny";
+"cameraUnavailableMessage" = "Wpisz kod sensora ręcznie lub wybierz zdjęcie.";
+"sensorInformationTitle" = "Informacje o sensorze";
+"sensorLotNumber" = "Numer partii";
+"sensorSerialNumberMetadata" = "Numer seryjny sensora";
+"sensorLabelReviewFooter" = "Sprawdź swój wybór i ewentualne dane z etykiety, a następnie stuknij Kontynuuj.";
+"sensorLabelScanFailed" = "Nie odczytano etykiety sensora";
+"multipleSensorLabelsFound" = "Zdjęcie zawiera więcej niż jedną etykietę sensora. Wybierz zdjęcie z jedną etykietą.";
+"noSensorLabelFound" = "Na zdjęciu nie znaleziono prawidłowej etykiety sensora Dexcom G6.";
+"invalidSensorLabelFound" = "Znaleziono kod Data Matrix, ale nie był on prawidłową etykietą sensora Dexcom G6.";
+"sensorLabelPhotoUnreadable" = "Nie można odczytać wybranego zdjęcia.";
+"sensorCodeMetadata" = "Kod sensora";
+"scannedSensorLabelCode" = "Kod zeskanowanej etykiety";
+"noCodeSensorSessionValue" = "0000 (Sesja bez kodu)";
+"sensorCodeUnknown" = "Nieznany";
+
+"sensorManagementCalibrationInProgress" = "Kalibracja w toku...";
+"sensorManagementCalibrationQueued" = "W kolejce";
+"sensorManagementCalibrationSent" = "Wysłano, oczekiwanie na odpowiedź";
+"sensorManagementCalibrationSentShort" = "Wysłano";
+"sensorManagementCalibrationCompletedShort" = "Zakończono";
+"sensorManagementCalibrationRejectedShort" = "Odrzucono";
+"sensorManagementCalibrationErrorShort" = "Błąd";
+"sensorManagementCalibrationProcessing" = "Przetwarzanie";
+"sensorManagementCalibrationCompletedHigh" = "Zakończono, wysoka pewność";
+"sensorManagementCalibrationCompletedLow" = "Zakończono, niska pewność";
+"sensorManagementCalibrationRejectedFormat" = "Odrzucono: %@";
+"sensorManagementCalibrationNotPermitted" = "Kalibracja niedozwolona";
+"sensorManagementCalibrationNotPermittedNote" = "Nadajnik obecnie nie zezwala na kalibrację.";
+"sensorManagementCalibrationRejectedRange" = "Wartość poza zakresem";
+"sensorManagementCalibrationRejectedTime" = "Nieprawidłowy czas kalibracji";
+"sensorManagementCalibrationRejectedDuplicate" = "Już wprowadzono";
+"sensorManagementCalibrationRejectedBounds" = "Sprawdzanie granic nie powiodło się";
+"sensorManagementCalibrationRejectedUnknown" = "Nieznany powód";
+"sensorManufactureDate" = "Data produkcji";
+"sensorExpirationDate" = "Data ważności";
+"sensorManagementWaitingForSensorStart" = "Oczekiwanie na uruchomienie sensora";
+"sensorManagementTransmitterExpiredTitle" = "Transmiter wygasł";
+"sensorManagementTransmitterExpiredMessage" = "Ten transmiter wygasł. Nie można rozpocząć nowej sesji sensora.";
+"sensorManagementAnubisRestartSuggestion" = "Uruchom ponownie transmiter Anubis przed próbą rozpoczęcia nowej sesji sensora.";
+"sensorManagementStatusWarmingUp" = "Rozgrzewanie";
+"sensorCodeContinue" = "Kontynuuj";
+"useWithoutSensorCode" = "Użyj bez kodu";
+"noSensorCode" = "Brak kodu (0000)";
+"dexcomG7SelectSensorCodeMessage" = "Zeskanuj bieżący aplikator lub wybierz zdjęcie, aby odczytać czterocyfrowy kod parowania. Sprawdź wybrany kod, a następnie stuknij Kontynuuj.";
+"noSensorCodeSelectedTitle" = "Kontynuować bez kodu sensora?";
+"noSensorCodeSelectedMessage" = "Jeśli w nadajniku działa już sesja sensora, aplikacja użyje jej z dotychczasowymi wymaganiami dotyczącymi kalibracji.\n\nRozpoczęcie nowej sesji bez kodu wymaga kalibracji po rozgrzewaniu, a następnie okresowo. Wyłączenie przypomnienia o kalibracji w aplikacji nie znosi tych wymagań.";
+"showHideGlucoseChartTitle" = "Wykres";
+"manualSensorCodeEntryFooter" = "Jeśli nie możesz zeskanować etykiety ani użyć zdjęcia, wpisz czterocyfrowy kod ręcznie.";
+"useWithoutSensorCodeFooter" = "Jeśli nie masz kodu lub chcesz użyć sesji sensora już działającej w nadajniku, wybierz Użyj bez kodu.";
+
+// Glucose adjustment safety and separate curve controls
+"postProcessingAdjustment" = "Korekta glukozy";
+"postProcessingSmoothing" = "Wygładzanie glukozy";
+"postProcessingCurveAdjustment" = "Korekta krzywej";
+"postProcessingEnableGlucoseAdjustment" = "Włączyć korektę glukozy?";
+"postProcessingEnableCurveAdjustment" = "Włączyć korektę krzywej?";
+"postProcessingEnableGlucoseSmoothing" = "Włączyć wygładzanie glukozy?";
+"postProcessingGlucoseAdjustmentWarning" = "Korekta glukozy dodaje lub odejmuje stałe przesunięcie od odczytów sensora. Włącz ją dopiero po potwierdzeniu stałej różnicy względem pomiarów z palca przy stabilnej glukozie. Duże lub utrzymujące się różnice mogą wskazywać na niewiarygodny sensor.";
+"postProcessingCurveAdjustmentWarning" = "Korekta krzywej to zaawansowana funkcja zmieniająca skalowanie wartości glukozy. Włącz ją tylko wtedy, gdy rozumiesz wpływ skali i akcentowania na odczyty.";
+"postProcessingGlucoseSmoothingWarning" = "Wygładzanie glukozy ogranicza skoki, szum i wahania odczytów sensora, ale może opóźniać lub łagodzić szybkie zmiany glukozy. Włącz je tylko wtedy, gdy rozumiesz jego wpływ na odczyty. Wygładzanie nie naprawi niedokładnego sensora.";
+"postProcessingLargeOffsetWarning" = "Duże przesunięcie glukozy. Sprawdź pomiarem z palca przy stabilnej glukozie. Utrzymujące się duże różnice mogą wskazywać na niewiarygodny sensor.";
+"postProcessingOffsetLimit" = "Przesunięcie przekracza maksimum ±%@. Zmniejsz je, aby zastosować korektę.";
+"postProcessingOffsetAccessibility" = "Przesunięcie glukozy: %@";
+"postProcessingInvalidAdjustment" = "Nie można zastosować korekty. Sprawdź przesunięcie i skalę.";
+
+"postProcessingAdjustmentUnavailableNativeCalibration" = "Korekta przesunięcia i kształtu jest niedostępna, ponieważ ten CGM używa własnej kalibracji.";
+
+"postProcessingWarningAgreement" = "Wybierz OK tylko wtedy, gdy rozumiesz tę funkcję i zgadzasz się ją włączyć.";
+
+"postProcessingPreviousReadings" = "Wygładzaj poprzednie odczyty";
+"postProcessingPreviousReadingsFooter" = "Wygładza poprzednie odczyty na wykresie po otrzymaniu nowych. Nie wpływa na najnowszy odczyt.";
+"postProcessingLatestReading" = "Wygładzaj najnowszy odczyt";
+"postProcessingLatestReadingFooter" = "Łagodzi niespodziewane wzrosty lub spadki w najnowszym odczycie glukozy na podstawie odczytów z ostatnich 10–20 minut. Po włączeniu wpływa tylko na najnowszy odczyt.";
+"postProcessingLatestReadingOff" = "Wył.";
+"postProcessingLatestReadingDisabled" = "Wygładzanie najnowszego odczytu wyłączone";
+"postProcessingLatestReadingWarning" = "Wygładzanie najnowszego odczytu może osłabić lub opóźnić wyświetlanie rzeczywistych zmian glukozy i wpłynąć na moment wyzwolenia alertów. Inne aplikacje mogą wyświetlać inną wartość dla tego samego odczytu.";
+
+"postProcessingOffset" = "Przesunięcie";
+"postProcessingCurve" = "Krzywa";
+"postProcessingBoth" = "Oba";
+"postProcessingOffsetAndCurve" = "Przesunięcie i krzywa";
+"postProcessingMode" = "Tryb";
+"postProcessingUnavailable" = "Niedostępne";
+"postProcessingExpanded" = "Rozwinięte";
+"postProcessingCollapsed" = "Zwinięte";
+"postProcessingReferenceGlucose" = "Glukoza referencyjna";
+"postProcessingEnterReferenceGlucose" = "Wprowadź glukozę referencyjną";
+"postProcessingDecrease" = "Zmniejsz: %@";
+"postProcessingIncrease" = "Zwiększ: %@";
+"postProcessingLight" = "Lekkie";
+"postProcessingMedium" = "Średnie";
+"postProcessingStrong" = "Silne";
+"postProcessingCurveShape" = "Kształt";
+"postProcessingOffsetBgCheckHint" = "Zalecany jeden niedawny pomiar glikemii";
+"postProcessingScaleBgCheckHint" = "Zalecane dwa niedawne pomiary glikemii";

@@ -1,0 +1,32 @@
+"alertsettingsview_screentitle" = "التنبيهات";
+"alerts_snooze_high_title" = "ارتفاع";
+"alerts_snooze_very_high_title" = "ارتفاع شديد";
+"alerts_snooze_low_title" = "انخفاض";
+"alerts_snooze_very_low_title" = "انخفاض شديد";
+"alerts_snooze_fast_drop_title" = "انخفاض سريع";
+"alerts_snooze_fast_rise_title" = "ارتفاع سريع";
+"alertssettingsview_screentitle" = "تعديل التنبيه";
+"alerts_highalerttitle" = "تنبيه الارتفاع";
+"alerts_veryhighalerttitle" = "تنبيه الارتفاع الشديد";
+"alerts_lowalerttitle" = "تنبيه الانخفاض";
+"alerts_verylowalerttitle" = "تنبيه الانخفاض الشديد";
+"alerts_snooze" = "غفوة";
+"alerts_select_snooze_time" = "حدد مدة الغفوة";
+"alerts_missedreadingalerttitle" = "فقدان القراءات";
+"alerts_calibrationneeded" = "الحاجة للمعايرة";
+"alerts_batterylow" = "انخفاض بطارية جهاز الإرسال";
+"alertstart" = "تفعيل من الساعة";
+"alertvalue" = "القيمة";
+"alerttype" = "نوع التنبيه";
+"changealertvalue" = "تغيير قيمة التنبيه";
+"confirmdeletionalert" = "حذف التنبيه؟";
+"alerts_fastdrop" = "تنبيه الانخفاض السريع";
+"alerts_fastrise" = "تنبيه الارتفاع السريع";
+
+/* Optional one-off sensor expiry reminders. */
+"sensorExpiry.endingSoon" = "سينتهي المستشعر قريبًا";
+"sensorExpiry.expectedExpiry" = "انتهاء المستشعر المتوقع";
+"sensorExpiry.hoursBefore" = "الساعات قبل الانتهاء";
+"sensorExpiry.hoursHelp" = "أدخل عددًا صحيحًا من 1 إلى 48 ساعة.";
+"sensorExpiry.endingSoonBody" = "من المتوقع أن يصل المستشعر إلى نهاية عمره في %@.";
+"sensorExpiry.expectedExpiryBody" = "وصل المستشعر إلى وقت انتهائه المتوقع (%@).";

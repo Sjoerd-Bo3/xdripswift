@@ -1,0 +1,41 @@
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+"treatments_title" = "Tratamientos";
+"treatments_new_button" = "Nuevo";
+"treatments_new_entry" = "Nuevo Tratamiento";
+"treatments_carbs_with_unit" = "Carbs (g)";
+"treatments_insulin_with_unit" = "Insulina (U)";
+"treatments_exercise_with_unit" = "Ejercicio (min)";
+"treatments_carbs_unit" = "g";
+"treatments_insulin_unit" = "U";
+"treatments_exercise_unit" = "min";
+"treatments_carbs" = "Carbs";
+"treatments_insulin" = "Insulina";
+"treatments_exercise" = "Ejercicio";
+"treatments_bgcheck" = "Control Glucemia";
+"treatments_question_mark" = "?";
+"treatments_success" = "Success";
+"treatments_sync_complete" = "Synchronization complete.";
+"treatments_filterTreatmentsLabel" = "Filtrar";
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////   Translation needed - remove this header after translation                       /////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/// warn about trying to set a future bg value
+"treatments_cannotStoreFutureBGCheck" = "You cannot store a BG Check in the future.\n\nIt will be stored at the actual time.";
+"treatments_automaticBasal" = "Basal automática";
+
+/* Section heading when choosing a new treatment type. */
+"treatments_treatmentType" = "Tipo de tratamiento";
+
+/* Long-acting basal injection entry */
+"treatments_basalInjection" = "Basal (inyección)";
+"treatments_insulinDescription" = "Tipo de insulina";
+"treatments_insulinDescriptionPlaceholder" = "p. ej., Tresiba";
+"treatments_invalidBasalInjectionValueMessage" = "Introduce más de 0 y hasta 150 unidades, en incrementos de 0,5.";
+
+/* Footer shown when a new basal injection is prefilled from the previous entry. */
+"treatments_basalInjectionCopiedFooter" = "La cantidad y el tipo de insulina basal se han copiado de la entrada anterior";

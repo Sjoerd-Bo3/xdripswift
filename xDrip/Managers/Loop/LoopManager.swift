@@ -1,0 +1,954 @@
+//
+//  LoopManager.swift
+//  xdrip
+//
+//  Created by Julian Groen on 05/04/2020.
+//  Copyright © 2020 Johan Degraeve. All rights reserved.
+//
+
+import Foundation
+import OSLog
+
+struct XDripCGMMetadataEnvelope: Codable, Equatable {
+    static let schemaVersion = 1
+    static let appGroupKey = "xDrip4iOSCGMMetadata"
+
+    let schemaVersion: Int
+    let generatedAt: Double
+    let producer: Producer?
+    let source: Source?
+    let sensor: SensorState?
+    let latestData: LatestData?
+    let transmitter: Transmitter?
+    let calibration: CalibrationState?
+
+    struct Producer: Codable, Equatable {
+        let appName: String?
+        let version: String?
+    }
+
+    struct Source: Codable, Equatable {
+        let mode: String
+        let kind: String?
+        let expectedReadingIntervalSeconds: Double?
+        let lastCommunicationAt: Double?
+    }
+
+    struct SensorState: Codable, Equatable {
+        let sessionIdentifier: String?
+        let state: String?
+        let type: String?
+        let model: String?
+        let serialNumber: String?
+        let startedAt: Double?
+        let warmupEndsAt: Double?
+        let expiresAt: Double?
+        let graceEndsAt: Double?
+    }
+
+    struct LatestData: Codable, Equatable {
+        let glucoseAt: Double?
+        let qualityCode: String?
+    }
+
+    struct Transmitter: Codable, Equatable {
+        let identifier: String?
+        let model: String?
+        let battery: Battery?
+    }
+
+    struct Battery: Codable, Equatable {
+        let value: Double
+        let representation: String
+        let unit: String
+        let observedAt: Double?
+    }
+
+    struct CalibrationState: Codable, Equatable {
+        let state: String
+        let lastCalibrationAt: Double?
+    }
+}
+
+struct XDripCGMMetadataContext {
+    let activeSensor: Sensor?
+    let transmitter: CGMTransmitter?
+    let sensorHealthIssue: SensorHealthIssue?
+    let hasInitialCalibration: Bool?
+    let lastCalibrationAt: Date?
+    let dexcomAlgorithmState: DexcomAlgorithmState?
+    let libreSensorState: LibreSensorState?
+}
+
+enum XDripCGMMetadataBuilder {
+    static func build(
+        context: XDripCGMMetadataContext,
+        latestSharedGlucoseAt: Date?,
+        lastCommunicationAt: Date?,
+        sensorStateOverride: String? = nil,
+        now: Date = Date()
+    ) -> XDripCGMMetadataEnvelope {
+        let defaults = UserDefaults.standard
+        let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ??
+            Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+        let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        let transmitterType = context.transmitter?.cgmTransmitterType()
+        let mode = defaults.isMaster ? "direct" : "follower"
+        let sourceKind = defaults.isMaster ? directSourceKind(transmitterType) : followerSourceKind(defaults.followerDataSourceType)
+        let expectedInterval = defaults.isMaster ? directExpectedInterval(transmitterType) : followerExpectedInterval(defaults.followerDataSourceType)
+        let startDate = context.activeSensor?.startDate ?? defaults.activeSensorStartDate
+        let model = defaults.activeSensorDescription ?? transmitterType?.detailedDescription()
+        let isAnubis = defaults.isMaster && context.transmitter?.isAnubisG6() == true
+        let maxAgeInDays = context.transmitter?.maxSensorAgeInDays() ?? defaults.activeSensorMaxSensorAgeInDays
+        let warmupEnd = startDate.map { $0.addingTimeInterval(warmupDuration(transmitter: context.transmitter, defaults: defaults)) }
+
+        let finalEnd = startDate.flatMap { start in
+            maxAgeInDays.flatMap { $0 > 0 ? start.addingTimeInterval(.days($0)) : nil }
+        }
+        let usesDexcomGrace = transmitterType == .dexcomG7 && finalEnd != nil
+        let normalExpiration = usesDexcomGrace ? finalEnd?.addingTimeInterval(-.hours(12)) : finalEnd
+        let graceEnd = usesDexcomGrace ? finalEnd : nil
+        let terminalFailure = context.sensorHealthIssue?.severity == .terminal
+
+        let state: String? = {
+            if terminalFailure { return "failed" }
+            if let sensorStateOverride { return sensorStateOverride }
+            if let dexcomState = context.dexcomAlgorithmState {
+                switch dexcomState {
+                case .SessionStopped: return "stopped"
+                case .SensorWarmup: return "warmup"
+                case .SessionExpired, .expired: return "expired"
+                case .SensorFailedDuetoCountsAberration, .SensorFailedDuetoResidualAberration,
+                     .SessionFailedDueToUnrecoverableError, .SessionFailedDueToTransmitterError,
+                     .SensorFailedDueToProgressiveSensorDecline, .SensorFailedDueToHighCountsAberration,
+                     .SensorFailedDueToLowCountsAberration, .SensorFailedDueToRestart, .sensorFailed:
+                    return "failed"
+                default: break
+                }
+            }
+            if let libreState = context.libreSensorState {
+                switch libreState {
+                case .notYetStarted: return "not_started"
+                case .starting: return "warmup"
+                case .ready: break
+                case .expired: return "expired"
+                case .shutdown: return "stopped"
+                case .failure: return "failed"
+                case .unknown: break
+                }
+            }
+            guard startDate != nil else { return context.transmitter == nil && !defaults.isMaster ? nil : "not_started" }
+            if let warmupEnd, now < warmupEnd { return "warmup" }
+            if let graceEnd, let normalExpiration, now >= normalExpiration, now < graceEnd { return "grace" }
+            if let finalEnd, now >= finalEnd { return "expired" }
+            return "active"
+        }()
+
+        let qualityCode: String? = {
+            if let issue = context.sensorHealthIssue {
+                switch issue.reason {
+                case .persistentNoise: return "persistent_noise"
+                case .flatline: return "flatline"
+                case .dexcomExcessNoise: return "excess_noise"
+                case .dexcomTemporarySensorIssue, .dexcomQuestionMarks, .libreTemporarySensorIssue: return "temporary_sensor_issue"
+                case .dexcomSensorFailure, .libreSensorFailure, .dexcomTransmitterFailure, .dexcomTransmitterBatteryFailure:
+                    return "sensor_error"
+                }
+            }
+            switch context.dexcomAlgorithmState {
+            case .excessNoise: return "excess_noise"
+            case .TemporarySensorIssue, .questionMarks: return "temporary_sensor_issue"
+            case .SensorFailedDuetoCountsAberration, .SensorFailedDuetoResidualAberration,
+                 .SessionFailedDueToUnrecoverableError, .SessionFailedDueToTransmitterError,
+                 .SensorFailedDueToProgressiveSensorDecline, .SensorFailedDueToHighCountsAberration,
+                 .SensorFailedDueToLowCountsAberration, .SensorFailedDueToRestart, .sensorFailed:
+                return "sensor_error"
+            default: return latestSharedGlucoseAt == nil ? nil : "reliable"
+            }
+        }()
+
+        let calibration: XDripCGMMetadataEnvelope.CalibrationState? = {
+            guard defaults.isMaster, let transmitter = context.transmitter else { return nil }
+            let requiresAppCalibration = !transmitter.isWebOOPEnabled() && !transmitter.overruleIsWebOOPEnabled()
+            let state: String
+            switch context.dexcomAlgorithmState {
+            case .FirstofTwoBGsNeeded, .SecondofTwoBGsNeeded, .needsCalibration:
+                state = "required"
+            case .CalibrationError1, .CalibrationError2, .CalibrationLinearityFitFailure,
+                 .OutOfCalibrationDueToOutlier, .OutlierCalibrationRequest:
+                state = "error"
+            default:
+                if !requiresAppCalibration {
+                    state = "not_required"
+                } else if context.hasInitialCalibration == true {
+                    state = "current"
+                } else if let warmupEnd, now >= warmupEnd {
+                    state = "required"
+                } else {
+                    return nil
+                }
+            }
+            return .init(state: state, lastCalibrationAt: context.lastCalibrationAt?.timeIntervalSince1970)
+        }()
+
+        let battery: XDripCGMMetadataEnvelope.Battery? = {
+            guard let batteryInfo = defaults.transmitterBatteryInfo else { return nil }
+            switch batteryInfo {
+            case let .percentage(percentage):
+                return .init(value: Double(percentage), representation: "percentage", unit: "percent", observedAt: nil)
+            case let .dexcom(_, _, voltageB, _, _, _):
+                return .init(
+                    value: Double(voltageB * 10),
+                    representation: "voltage",
+                    unit: "millivolts",
+                    observedAt: defaults.timeStampOfLastBatteryReading?.timeIntervalSince1970
+                )
+            }
+        }()
+
+        let sensorType: String? = {
+            switch transmitterType?.sensorType() {
+            case .Dexcom: return "dexcom"
+            case .Libre: return "libre"
+            case .Medtrum: return "medtrum"
+            case nil:
+                let description = model?.lowercased() ?? ""
+                if description.contains("guardian") { return "guardian" }
+                if description.contains("dexcom") { return "dexcom" }
+                if description.contains("libre") { return "libre" }
+                if description.contains("medtrum") { return "medtrum" }
+                return nil
+            }
+        }()
+
+        let sessionIdentifier = context.activeSensor?.id ?? sessionIdentifier(
+            serial: defaults.activeSensorSerialNumber,
+            model: model,
+            startDate: startDate
+        )
+
+        let sensorMetadata: XDripCGMMetadataEnvelope.SensorState? = {
+            guard sessionIdentifier != nil || state != nil || sensorType != nil || model != nil ||
+                defaults.activeSensorSerialNumber != nil || startDate != nil || warmupEnd != nil ||
+                normalExpiration != nil || graceEnd != nil else { return nil }
+            return .init(
+                sessionIdentifier: sessionIdentifier,
+                state: state,
+                type: sensorType,
+                // Trio uses this description as well as transmitter.model. Keep the session identity unchanged.
+                model: isAnubis ? DexcomProductNameResolver.anubisTitle : model,
+                serialNumber: defaults.activeSensorSerialNumber,
+                startedAt: startDate?.timeIntervalSince1970,
+                warmupEndsAt: warmupEnd?.timeIntervalSince1970,
+                expiresAt: normalExpiration?.timeIntervalSince1970,
+                graceEndsAt: graceEnd?.timeIntervalSince1970
+            )
+        }()
+        let latestData: XDripCGMMetadataEnvelope.LatestData? = {
+            guard latestSharedGlucoseAt != nil || qualityCode != nil else { return nil }
+            return .init(glucoseAt: latestSharedGlucoseAt?.timeIntervalSince1970, qualityCode: qualityCode)
+        }()
+        let transmitterMetadata: XDripCGMMetadataEnvelope.Transmitter? = {
+            // The saved identifier can still belong to a previous local transmitter.
+            // Keep it for reconnection, but never attach it to follower data or a removed
+            // transmitter. This only omits optional metadata; legacy readings are unchanged.
+            guard defaults.isMaster, context.transmitter != nil else { return nil }
+            let identifier = defaults.activeSensorTransmitterId
+            let transmitterModel = isAnubis ? DexcomProductNameResolver.anubisTitle : (context.transmitter as? CGMLibre3Transmitter)?.productName ?? transmitterType?.detailedDescription()
+            guard identifier != nil || transmitterModel != nil || battery != nil else { return nil }
+            return .init(identifier: identifier, model: transmitterModel, battery: battery)
+        }()
+
+        return XDripCGMMetadataEnvelope(
+            schemaVersion: XDripCGMMetadataEnvelope.schemaVersion,
+            generatedAt: now.timeIntervalSince1970,
+            producer: .init(appName: appName, version: appVersion),
+            source: .init(
+                mode: mode,
+                kind: sourceKind,
+                expectedReadingIntervalSeconds: expectedInterval,
+                lastCommunicationAt: lastCommunicationAt?.timeIntervalSince1970
+            ),
+            sensor: sensorMetadata,
+            latestData: latestData,
+            transmitter: transmitterMetadata,
+            calibration: calibration
+        )
+    }
+
+    private static func directSourceKind(_ type: CGMTransmitterType?) -> String? {
+        switch type {
+        case .dexcom:
+            let identifier = UserDefaults.standard.activeSensorTransmitterId ?? ""
+            if identifier.hasPrefix("4") { return "dexcom_g5" }
+            if identifier.hasPrefix("5") || identifier.hasPrefix("C") { return "dexcom_one" }
+            if identifier.hasPrefix("8") { return "dexcom_g6" }
+            return "dexcom_g5_g6"
+        case .dexcomG7:
+            let identifier = UserDefaults.standard.activeSensorTransmitterId ?? ""
+            if identifier.hasPrefix("DX01") { return "dexcom_stelo" }
+            if identifier.hasPrefix("DX02") { return "dexcom_one_plus" }
+            return "dexcom_g7"
+        case .Libre3: return "libre_3"
+        case .Libre2: return "libre_2"
+        case .miaomiao: return "libre_miaomiao"
+        case .Bubble: return "libre_bubble"
+        case .medtrumTouchCareNano: return "medtrum_nano"
+        case nil: return nil
+        }
+    }
+
+    private static func followerSourceKind(_ type: FollowerDataSourceType) -> String {
+        switch type {
+        case .nightscout: return "nightscout"
+        case .libreLinkUp: return "libre_link_up"
+        case .libreLinkUpRussia: return "libre_link_up_russia"
+        case .dexcomShare: return "dexcom_share"
+        case .medtrumEasyView: return "medtrum_easyview"
+        case .calendar: return "shared_calendar"
+        case .careLink: return "carelink"
+        }
+    }
+
+    private static func directExpectedInterval(_ type: CGMTransmitterType?) -> Double? {
+        switch type {
+        case .dexcom, .dexcomG7: return 300
+        case .Libre3, .Libre2, .miaomiao, .Bubble, .medtrumTouchCareNano: return 60
+        case nil: return nil
+        }
+    }
+
+    private static func followerExpectedInterval(_ type: FollowerDataSourceType) -> Double {
+        switch type {
+        case .libreLinkUp, .libreLinkUpRussia, .medtrumEasyView: return 60
+        case .nightscout, .dexcomShare, .calendar: return 300
+        case .careLink: return 300
+        }
+    }
+
+    private static func warmupDuration(transmitter: CGMTransmitter?, defaults: UserDefaults) -> TimeInterval {
+        if let minutes = transmitter?.sensorWarmupDurationInMinutes() { return minutes * 60 }
+        if !defaults.isMaster,
+           defaults.followerDataSourceType == .libreLinkUp || defaults.followerDataSourceType == .libreLinkUpRussia {
+            return .minutes(ConstantsLibreLinkUp.sensorWarmUpRequiredInMinutesForLibre)
+        }
+        switch transmitter?.cgmTransmitterType() {
+        case .dexcomG7:
+            return .minutes(ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG7)
+        case .dexcom:
+            return .minutes(transmitter?.isAnubisG6() == true
+                ? ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG6Anubis
+                : ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG5G6)
+        case .Libre3, .Libre2, .miaomiao, .Bubble, .medtrumTouchCareNano:
+            return .minutes(ConstantsMaster.minimumSensorWarmUpRequiredInMinutes)
+        case nil:
+            let description = defaults.activeSensorDescription?.lowercased() ?? ""
+            if description.contains("dexcom") { return .minutes(ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG5G6) }
+            return .minutes(ConstantsMaster.minimumSensorWarmUpRequiredInMinutes)
+        }
+    }
+
+    private static func sessionIdentifier(serial: String?, model: String?, startDate: Date?) -> String? {
+        guard serial != nil || model != nil || startDate != nil else { return nil }
+        return [serial, model, startDate.map { String(Int($0.timeIntervalSince1970)) }]
+            .compactMap { $0 }
+            .joined(separator: "|")
+    }
+}
+
+public class LoopManager: NSObject {
+
+    // MARK: - private properties
+
+    /// reference to coreDataManager
+    private var coreDataManager:CoreDataManager
+
+    /// a BgReadingsAccessor
+    private var bgReadingsAccessor:BgReadingsAccessor
+
+    /// Whether the active Dexcom G6 transmitter is an Anubis.
+    private let activeSensorIsAnubisProvider: () -> Bool
+
+    private let metadataContextProvider: () -> XDripCGMMetadataContext
+
+    private var lastSuccessfulSourceCommunication: Date?
+
+    private var explicitSensorState: String?
+
+    // for trace,
+    private let log = OSLog(subsystem: ConstantsLog.subSystem, category: ConstantsLog.categoryLoopManager)
+
+    // MARK: - initializer
+
+    init(
+        coreDataManager: CoreDataManager,
+        activeSensorIsAnubisProvider: @escaping () -> Bool,
+        metadataContextProvider: @escaping () -> XDripCGMMetadataContext
+    ) {
+
+        // initialize non optional private properties
+        self.coreDataManager = coreDataManager
+        self.bgReadingsAccessor = BgReadingsAccessor(coreDataManager: coreDataManager)
+        self.activeSensorIsAnubisProvider = activeSensorIsAnubisProvider
+        self.metadataContextProvider = metadataContextProvider
+
+        // call super.init
+        super.init()
+
+    }
+
+    // MARK: - public functions
+
+    /// share latest readings with Loop
+    public func share() {
+
+        // App Store releasers who cannot support the shared app group used by Loop/iAPS/Trio
+        // should add this line to xDripConfigOverride.xcconfig:
+        //
+        // DISABLE_LOOP_SHARE = YES
+        //
+        // When enabled, the OS-AID Share row is hidden from Sharing and Services, the
+        // stored Loop share setting is forced back to disabled, LoopManager is not started,
+        // and this defensive runtime guard prevents Loop share writes from running.
+        //
+        // This does not affect OS-AID Follower behaviour.
+        guard !Bundle.main.disableLoopShare else {
+            UserDefaults.standard.loopShareType = .disabled
+            return
+        }
+
+        // will return if loop share is disabled
+        guard UserDefaults.standard.loopShareType != .disabled else { return }
+
+        // Apply the active source policy before reading or writing the shared app group. Direct
+        // Medtrum Nano is always blocked. EasyView retains its explicit consent requirement.
+        guard Self.osAidSharingPermitted else {
+            clearBlockedSourceSharedData()
+            return
+        }
+
+        // shared app group suite name to publish data
+        let loopShareType = UserDefaults.standard.loopShareType
+        let suiteName = loopShareType.sharedUserDefaultsSuiteName
+
+        // make sure the enum didn't return an empty string
+        guard suiteName != "" else { return }
+
+        // create and unwrap sharedUserDefaults
+        // this was previously done at the class level, but the scope must now be changed to allow us to change the target app group
+        guard let sharedUserDefaults = UserDefaults(suiteName: suiteName) else {return}
+
+        trace("    in share, sharing data with selected OS-AID target", log: log, category: ConstantsLog.categoryLoopManager, type: .info, troubleshooting: .detailed(.integration(name: .osAid, activity: .started)))
+
+        // Derive the recovery window from actual measurement times.
+        let sourceStart = UserDefaults.standard.postProcessingStartTimeStamp ?? .distantPast
+        let recoveryStart = Date().addingTimeInterval(-TimeInterval.minutes(30))
+        let lastReadings = bgReadingsAccessor.getLatestBgReadings(
+            limit: ConstantsShareWithLoop.maxReadingsToShareWithLoop,
+            fromDate: max(recoveryStart, sourceStart),
+            forSensor: nil, ignoreRawData: true, ignoreCalculatedValue: false
+        ).filter { $0.calculatedValue > 0 && !NightscoutImportService.isImportedBgReadingID($0.id) }
+
+        guard let latest = lastReadings.first else {
+            if loopShareType == .trio {
+                writeEmptyReadingsAndMetadata(sharedUserDefaults: sharedUserDefaults)
+            } else {
+                writeLegacyReadings([], sharedUserDefaults: sharedUserDefaults)
+            }
+            UserDefaults.standard.removeObject(forKey: UserDefaults.Key.loopShareLiveReadings.rawValue)
+            return
+        }
+
+        let defaults = UserDefaults.standard
+        let shareSmoothedLatest = defaults.loopShareSmoothedLatestReading
+        let sharedValuesKey = UserDefaults.Key.loopShareLiveReadings.rawValue
+        let previousLiveValues = shareSmoothedLatest ? defaults.dictionary(forKey: sharedValuesKey) ?? [:] : [:]
+        var liveValues = [String: Double]()
+        let values = lastReadings.map { reading -> Double in
+            // Re-resolve the current reading after Apply. Only older readings keep their published value.
+            if shareSmoothedLatest, reading.objectID == latest.objectID {
+                let value = round(reading.latestSmoothedValue ?? reading.baselineValue)
+                liveValues[reading.id] = value
+                return value
+            }
+            if let published = previousLiveValues[reading.id] as? NSNumber {
+                liveValues[reading.id] = published.doubleValue
+                return published.doubleValue
+            }
+            return round(reading.baselineValue)
+        }
+
+        let dictionary: [[String: Any]] = lastReadings.enumerated().map { index, reading in
+            let previousIndex = lastReadings.indices.dropFirst(index + 1).first {
+                reading.timeStamp.timeIntervalSince(lastReadings[$0].timeStamp) >= .minutes(Double(ConstantsBGGraphBuilder.minSlopeInMinutes))
+            }
+            let trend: (slope: Double, hidden: Bool)
+            if let previousIndex {
+                trend = BgReading.slope(currentValue: values[index], currentDate: reading.timeStamp,
+                                        previousValue: values[previousIndex], previousDate: lastReadings[previousIndex].timeStamp)
+            } else {
+                trend = (0, true)
+            }
+            let date = "/Date(" + Int64(floor(reading.timeStamp.toMillisecondsAsDouble() / 1000) * 1000).description + ")/"
+            return [
+                "Trend": BgReading.slopeOrdinal(slope: trend.slope, hidden: trend.hidden),
+                "ST": date,
+                "DT": date,
+                "Value": values[index],
+                "direction": BgReading.slopeName(slope: trend.slope, hidden: trend.hidden),
+                "from": "xDrip"
+            ]
+        }
+
+        // Every existing OS-AID consumer expects this key to contain a top-level
+        // array. Rich Trio metadata is published independently after this write.
+        guard let data = try? Self.encodeLegacyReadings(dictionary) else {
+            return
+        }
+
+        // add a trace at debug level to record the data we're going to write to the shared container
+        if let debugJSON = String(data: data, encoding: .utf8) {
+            trace("    in share, latestReadings JSON = %{public}@", log: log, category: ConstantsLog.categoryLoopManager, type: .debug, debugJSON)
+        } else {
+            trace("    in share, latestReadings JSON = (unavailable UTF8). count = %{public}@", log: log, category: ConstantsLog.categoryLoopManager, type: .debug, dictionary.count.description)
+        }
+
+        // write readings to shared user defaults.
+        // When sharing to Trio with extended CGM status enabled (fork opt-in), wrap the readings in
+        // the "rich" top-level dictionary that Trio's AppGroupSource understands
+        // (recentReadings + cgm.status + cgm.sensor). For every other consumer (Loop,
+        // stock Trio that only parses a top-level array, or when the option is off) we
+        // keep writing the legacy top-level array, so nothing else is affected.
+        var dataToShare = data
+        if loopShareType == .trio,
+           UserDefaults.standard.shareExtendedCgmStatusToTrio,
+           let richData = try? JSONSerialization.data(withJSONObject: richTrioSharePayload(recentReadings: dictionary)) {
+            dataToShare = richData
+        }
+        sharedUserDefaults.set(dataToShare, forKey: "latestReadings")
+        trace("    in share, stored readings for selected OS-AID target", log: log, category: ConstantsLog.categoryLoopManager, type: .debug, troubleshooting: .detailed(.integration(name: .osAid, activity: .succeeded(itemCount: dictionary.count))))
+
+        if loopShareType == .trio {
+            publishMetadata(
+                sharedUserDefaults: sharedUserDefaults,
+                latestSharedGlucoseAt: sharedGlucoseDate(from: dictionary.first)
+            )
+        }
+
+        // mirror exactly what we wrote so local deletions are reflected immediately
+        UserDefaults.standard.readingsStoredInSharedUserDefaultsAsDictionary = dictionary
+
+        if shareSmoothedLatest {
+            defaults.set(liveValues, forKey: sharedValuesKey)
+        }
+    }
+
+    /// Clear all glucose data previously shared with Loop / OS-AID from the shared app group container.
+    /// Call this when BG readings are deleted to ensure stale values do not remain in the shared container.
+    public func clearSharedLoopReadings(preservingLiveValues: Bool = false) {
+        let suiteName = UserDefaults.standard.loopShareType.sharedUserDefaultsSuiteName
+        guard suiteName != "" else { return }
+
+        if let sharedUserDefaults = UserDefaults(suiteName: suiteName) {
+            sharedUserDefaults.removeObject(forKey: "latestReadings")
+            sharedUserDefaults.removeObject(forKey: XDripCGMMetadataEnvelope.appGroupKey)
+        }
+
+        UserDefaults.standard.readingsStoredInSharedUserDefaultsAsDictionary = nil
+        if !preservingLiveValues {
+            UserDefaults.standard.removeObject(forKey: UserDefaults.Key.loopShareLiveReadings.rawValue)
+        }
+    }
+
+    /// Publishes the current rich CGM snapshot without changing the legacy reading array.
+    /// Call this for source/status/battery updates that may arrive without glucose.
+    public func shareMetadata(
+        lastCommunicationAt: Date? = nil,
+        clearReadings: Bool = false,
+        sensorState: String? = nil,
+        clearSensorState: Bool = false
+    ) {
+        // Session changes still matter while sharing is disabled. In particular, a new
+        // sensor must clear the previous stop override before sharing can be enabled again.
+        if clearSensorState {
+            explicitSensorState = nil
+        } else if let sensorState {
+            explicitSensorState = sensorState
+        }
+
+        guard !Bundle.main.disableLoopShare,
+              UserDefaults.standard.loopShareType == .trio
+        else { return }
+
+        if let lastCommunicationAt {
+            // Watch batches can arrive after a newer iPhone connection. Keep actual source
+            // contact moving forward, independently of the order in which collectors sync.
+            lastSuccessfulSourceCommunication = max(lastSuccessfulSourceCommunication ?? lastCommunicationAt, lastCommunicationAt)
+        }
+        guard Self.osAidSharingPermitted else {
+            clearBlockedSourceSharedData()
+            return
+        }
+
+        guard let sharedUserDefaults = UserDefaults(suiteName: UserDefaults.standard.loopShareType.sharedUserDefaultsSuiteName) else {
+            return
+        }
+
+        if clearReadings {
+            writeLegacyReadings([], sharedUserDefaults: sharedUserDefaults)
+        }
+        publishMetadata(
+            sharedUserDefaults: sharedUserDefaults,
+            latestSharedGlucoseAt: clearReadings ? nil : latestPreviouslySharedGlucoseAt()
+        )
+    }
+
+    static func encodeLegacyReadings(_ readings: [[String: Any]]) throws -> Data {
+        try JSONSerialization.data(withJSONObject: readings)
+    }
+
+    // MARK: - private functions
+
+    private func publishMetadata(sharedUserDefaults: UserDefaults, latestSharedGlucoseAt: Date?) {
+        let defaults = UserDefaults.standard
+        let context = metadataContextProvider()
+        // Local stop/not-started overrides describe the absence of an active sensor.
+        // Reconcile on every publication, including reading, status and foreground updates.
+        // A new local session or follower source makes that override obsolete. This does not
+        // clear the transmitter's own stopped/failed state, nor infer recovery from glucose.
+        if context.activeSensor != nil || !defaults.isMaster {
+            explicitSensorState = nil
+        }
+        let communicationAt = defaults.isMaster
+            ? lastSuccessfulSourceCommunication ?? latestSharedGlucoseAt
+            : lastSuccessfulSourceCommunication ?? defaults.timeStampOfLastFollowerConnection
+        let envelope = XDripCGMMetadataBuilder.build(
+            context: context,
+            latestSharedGlucoseAt: latestSharedGlucoseAt,
+            lastCommunicationAt: communicationAt,
+            sensorStateOverride: explicitSensorState
+        )
+        guard let data = try? JSONEncoder().encode(envelope) else { return }
+        sharedUserDefaults.set(data, forKey: XDripCGMMetadataEnvelope.appGroupKey)
+    }
+
+    private func writeEmptyReadingsAndMetadata(sharedUserDefaults: UserDefaults) {
+        writeLegacyReadings([], sharedUserDefaults: sharedUserDefaults)
+        publishMetadata(sharedUserDefaults: sharedUserDefaults, latestSharedGlucoseAt: nil)
+    }
+
+    private func writeLegacyReadings(_ readings: [[String: Any]], sharedUserDefaults: UserDefaults) {
+        guard let data = try? JSONSerialization.data(withJSONObject: readings) else { return }
+        sharedUserDefaults.set(data, forKey: "latestReadings")
+        UserDefaults.standard.readingsStoredInSharedUserDefaultsAsDictionary = readings
+    }
+
+    /// Removes every legacy outward value that could let an OS-AID consumer use a source whose
+    /// policy is currently blocked or still awaiting consent.
+    private func clearBlockedSourceSharedData() {
+        clearSharedLoopReadings()
+
+        let suiteName = UserDefaults.standard.loopShareType.sharedUserDefaultsSuiteName
+        guard !suiteName.isEmpty, let sharedUserDefaults = UserDefaults(suiteName: suiteName) else {
+            return
+        }
+
+        sharedUserDefaults.removeObject(forKey: "cgmTransmitterDeviceAddress")
+        sharedUserDefaults.removeObject(forKey: "cgmTransmitter_CBUUID_Service")
+        sharedUserDefaults.removeObject(forKey: "cgmTransmitter_CBUUID_Receive")
+    }
+
+    private func latestPreviouslySharedGlucoseAt() -> Date? {
+        sharedGlucoseDate(from: UserDefaults.standard.readingsStoredInSharedUserDefaultsAsDictionary?.first)
+    }
+
+    private func sharedGlucoseDate(from reading: [String: Any]?) -> Date? {
+        guard let timestamp = reading?["DT"] as? String else { return nil }
+        return try? parseTimestamp(timestamp)
+    }
+
+    /// The Trio app-group reader added in PR #1205 accepts a richer top-level
+    /// dictionary under the existing "latestReadings" key, but it only consumes:
+    ///
+    /// - "recentReadings": the existing Dexcom Share-style reading array
+    /// - "cgm.status.localizedMessage", "imageName", "displayState"
+    /// - "cgm.sensor.percentComplete", "progressState", "isInWarmup", "isExpired"
+    ///
+    /// Anything else would be our own invention rather than the PR contract, so
+    /// keep the payload deliberately small. If xDrip4iOS does not know enough
+    /// about the active sensor to calculate a lifecycle percentage, leave "cgm"
+    /// out. Trio then behaves like it did before this extension instead of
+    /// rendering a made-up status.
+    private func trioLatestReadingsPayload(recentReadings: [Dictionary<String, Any>], includeWithoutCGM: Bool) -> [String: Any] {
+        var payload: [String: Any] = ["recentReadings": recentReadings]
+
+        if let cgm = trioCGMDictionary() {
+            payload["cgm"] = cgm
+        }
+
+        return includeWithoutCGM || payload["cgm"] != nil ? payload : [:]
+    }
+
+    /// Builds only the CGM keys that Trio currently reads from the app group.
+    /// If no active sensor lifecycle can be calculated, the CGM block is omitted.
+    private func trioCGMDictionary() -> [String: Any]? {
+        guard let sensor = trioSensorState() else { return nil }
+
+        var cgm: [String: Any] = [
+            "sensor": sensor.dictionary
+        ]
+
+        if let status = trioStatusDictionary(for: sensor) {
+            cgm["status"] = status
+        }
+
+        return cgm
+    }
+
+    private struct TrioSensorState {
+        let percentComplete: Double
+        let progressState: String
+        let isInWarmup: Bool
+        let isExpired: Bool
+        let remainingMinutes: Double
+
+        var dictionary: [String: Any] {
+            [
+                "percentComplete": percentComplete,
+                "progressState": progressState,
+                "isInWarmup": isInWarmup,
+                "isExpired": isExpired
+            ]
+        }
+    }
+
+    /// Converts the active sensor dates into Trio's generic lifecycle state.
+    /// This avoids sending an expiry or warmup status when xDrip4iOS lacks the
+    /// active sensor metadata needed to calculate it.
+    private func trioSensorState() -> TrioSensorState? {
+        guard let sensorStartDate = UserDefaults.standard.activeSensorStartDate else { return nil }
+
+        let maxAgeInDays = UserDefaults.standard.activeSensorMaxSensorAgeInDays ?? 0
+        let maxAgeInMinutes = maxAgeInDays * 24 * 60
+        guard maxAgeInMinutes > 0 else { return nil }
+
+        let ageInMinutes = Date().timeIntervalSince(sensorStartDate) / 60
+        let percentComplete = min(max(ageInMinutes / maxAgeInMinutes, 0), 1)
+        let remainingMinutes = maxAgeInMinutes - ageInMinutes
+        let isExpired = remainingMinutes <= 0
+        let isInWarmup = ageInMinutes < trioWarmupMinutes()
+
+        // Trio's native CGMManager path shows the arc for the final 48 hours.
+        // AppGroupSource does not currently parse an expiry date from xDrip4iOS,
+        // so we mark this same window as "warning" to make the merged UI show
+        // the arc for xDrip4iOS as well. "critical" is reserved for expired.
+        let progressState: String
+        if isExpired {
+            progressState = "critical"
+        } else if remainingMinutes <= 48 * 60 {
+            progressState = "warning"
+        } else {
+            progressState = "normal"
+        }
+
+        return TrioSensorState(
+            percentComplete: percentComplete,
+            progressState: progressState,
+            isInWarmup: isInWarmup,
+            isExpired: isExpired,
+            remainingMinutes: remainingMinutes
+        )
+    }
+
+    /// Sends only the sensor statuses that Trio can show meaningfully without
+    /// native CGMManager transmitter state.
+    private func trioStatusDictionary(for sensor: TrioSensorState) -> [String: Any]? {
+        if sensor.isInWarmup {
+            return [
+                "localizedMessage": "Sensor warming up",
+                "imageName": "hourglass",
+                "displayState": "warning"
+            ]
+        }
+
+        if sensor.isExpired {
+            return [
+                "localizedMessage": "Sensor expired",
+                "imageName": "exclamationmark.circle.fill",
+                "displayState": "critical"
+            ]
+        }
+
+        if sensor.remainingMinutes <= 48 * 60 {
+            return [
+                "localizedMessage": max(sensor.remainingMinutes, 0).minutesToDaysAndHours(),
+                "imageName": "",
+                "displayState": "warning"
+            ]
+        }
+
+        // A blank localizedMessage is deliberately not sent. Trio ignores blank
+        // status anyway, and omitting it is clearer than pretending we have a
+        // transmitter/native CGMManager status highlight when we do not.
+        return nil
+    }
+
+    /// Uses the same warmup duration that xDrip4iOS applies to the active source.
+    /// Trio only receives the derived state, not the source-specific rule.
+    private func trioWarmupMinutes() -> Double {
+        if !UserDefaults.standard.isMaster && UserDefaults.standard.followerDataSourceType == .libreLinkUp {
+            return ConstantsLibreLinkUp.sensorWarmUpRequiredInMinutesForLibre
+        }
+
+        let description = UserDefaults.standard.activeSensorDescription?.lowercased() ?? ""
+
+        if description.contains("dexcom") {
+            return activeSensorIsAnubisProvider()
+                ? ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG6Anubis
+                : ConstantsMaster.minimumSensorWarmUpRequiredInMinutesDexcomG5G6
+        }
+
+        return ConstantsMaster.minimumSensorWarmUpRequiredInMinutes
+    }
+
+    private func parseTimestamp(_ timestamp: String) throws -> Date? {
+        let regex = try NSRegularExpression(pattern: "\\((.*)\\)")
+        if let match = regex.firstMatch(in: timestamp, range: NSMakeRange(0, timestamp.count)) {
+            guard let milliseconds = Double((timestamp as NSString).substring(with: match.range(at: 1))) else {
+                return nil
+            }
+
+            let epoch = milliseconds / 1000
+            return Date(timeIntervalSince1970: epoch)
+        }
+        return nil
+    }
+
+    static var osAidSharingPermitted: Bool {
+        UserDefaults.standard.canPublishOSAidData
+    }
+
+    // MARK: - Trio extended CGM status sharing
+
+    /// Builds the "rich" top-level payload Trio's AppGroupSource accepts: the legacy
+    /// readings array under `recentReadings`, plus an optional `cgm` object carrying
+    /// the sensor lifecycle and a status message. Used only when sharing to Trio with
+    /// `shareExtendedCgmStatusToTrio` enabled.
+    private func richTrioSharePayload(recentReadings: [[String: Any]]) -> [String: Any] {
+        var payload: [String: Any] = ["recentReadings": recentReadings]
+        if let cgm = buildTrioCgmStatusDict() {
+            payload["cgm"] = cgm
+        }
+        trace("in richTrioSharePayload: recentReadings=%{public}@, cgm included=%{public}@", log: log, category: ConstantsLog.categoryLoopManager, type: .info, recentReadings.count.description, (payload["cgm"] != nil).description)
+        return payload
+    }
+
+    /// Derives the CGM status / sensor-lifecycle dictionary from the active sensor info
+    /// xDrip already persists in UserDefaults. Returns nil when there is not enough info
+    /// (no active sensor start date), in which case Trio simply shows nothing extra.
+    ///
+    /// Shape consumed by Trio:
+    ///   cgm.sensor = { percentComplete: 0...1, isInWarmup: Bool, isExpired: Bool, progressState: "normal"|"warning"|"critical" }
+    ///   cgm.status = { localizedMessage: String, displayState: "normal"|"warning"|"critical"|"warmup"|"expired", imageName: String }
+    private func buildTrioCgmStatusDict() -> [String: Any]? {
+
+        guard let startDate = UserDefaults.standard.activeSensorStartDate else {
+            trace("in buildTrioCgmStatusDict: activeSensorStartDate is NIL -> no cgm dict, Trio gets no arc/status", log: log, category: ConstantsLog.categoryLoopManager, type: .info)
+            return nil
+        }
+
+        let now = Date()
+        let sensorAgeMinutes = now.timeIntervalSince(startDate) / 60.0
+
+        // a negative age means the start date is in the future (bad data) - skip
+        guard sensorAgeMinutes >= 0 else { return nil }
+
+        // max sensor age, in minutes, as reported by the transmitter (0 if unknown)
+        let maxAgeMinutes = (UserDefaults.standard.activeSensorMaxSensorAgeInDays ?? 0) * 24 * 60
+
+        // is the sensor still warming up? Use the per-type warm-up window, but treat the
+        // presence of a recent reading as proof that warm-up has finished.
+        let warmupMinutes = trioWarmupMinutesForActiveSensor()
+        let hasRecentReading = bgReadingsAccessor.getLatestBgReadings(
+            limit: 1,
+            fromDate: now.addingTimeInterval(-TimeInterval(minutes: 15)),
+            forSensor: nil,
+            ignoreRawData: true,
+            ignoreCalculatedValue: false
+        ).count > 0
+        let isInWarmup = sensorAgeMinutes < warmupMinutes && !hasRecentReading
+
+        trace("in buildTrioCgmStatusDict: startDate=%{public}@, sensorAgeMinutes=%{public}@, activeSensorMaxSensorAgeInDays=%{public}@, maxAgeMinutes=%{public}@, warmupMinutes=%{public}@, hasRecentReading=%{public}@, isInWarmup=%{public}@, activeSensorDescription=%{public}@", log: log, category: ConstantsLog.categoryLoopManager, type: .info, startDate.description, sensorAgeMinutes.description, (UserDefaults.standard.activeSensorMaxSensorAgeInDays ?? -1).description, maxAgeMinutes.description, warmupMinutes.description, hasRecentReading.description, isInWarmup.description, UserDefaults.standard.activeSensorDescription ?? "nil")
+
+        var sensorDict: [String: Any] = [:]
+        var statusDict: [String: Any] = [:]
+
+        if maxAgeMinutes > 0 {
+
+            let percentComplete = max(0.0, min(1.0, sensorAgeMinutes / maxAgeMinutes))
+            let isExpired = sensorAgeMinutes >= maxAgeMinutes
+            let minutesLeft = maxAgeMinutes - sensorAgeMinutes
+
+            // Trio requires percentComplete to render the lifecycle arc
+            sensorDict["percentComplete"] = percentComplete
+            sensorDict["isInWarmup"] = isInWarmup
+            sensorDict["isExpired"] = isExpired
+
+            // Absolute expiry (epoch seconds) so Trio's existing sensor countdown /
+            // lifecycle arc can work for the xDrip app-group source. Trio resolves the
+            // sensor expiry from a native CGMManager, which the app-group source does
+            // not have, so without this field Trio's cgmSensorExpiresAt stays nil and
+            // neither the arc (mid-life) nor the remaining-time tag ever appears.
+            let expiresAt = startDate.addingTimeInterval(maxAgeMinutes * 60.0)
+            sensorDict["expiresAt"] = expiresAt.timeIntervalSince1970
+
+            let progressState: String
+            if isExpired || minutesLeft <= (12 * 60) {
+                progressState = "critical"
+            } else if minutesLeft <= (24 * 60) {
+                progressState = "warning"
+            } else {
+                progressState = "normal"
+            }
+            sensorDict["progressState"] = progressState
+
+            // Only surface a status message for noteworthy states; during normal
+            // operation we leave it empty so Trio shows just the arc.
+            if isInWarmup {
+                statusDict["localizedMessage"] = Texts_HomeView.warmingUp
+                statusDict["displayState"] = "warmup"
+                statusDict["imageName"] = "hourglass"
+            } else if isExpired {
+                statusDict["localizedMessage"] = Texts_HomeView.sensorExpired
+                statusDict["displayState"] = "expired"
+                statusDict["imageName"] = "exclamationmark.triangle.fill"
+            }
+
+        } else if isInWarmup {
+
+            // max age unknown (e.g. some follower modes) - we can still surface warm-up
+            sensorDict["isInWarmup"] = true
+            statusDict["localizedMessage"] = Texts_HomeView.warmingUp
+            statusDict["displayState"] = "warmup"
+            statusDict["imageName"] = "hourglass"
+        }
+
+        var cgm: [String: Any] = [:]
+        if !sensorDict.isEmpty { cgm["sensor"] = sensorDict }
+        if !statusDict.isEmpty { cgm["status"] = statusDict }
+
+        trace("in buildTrioCgmStatusDict: result -> sensor=%{public}@ status=%{public}@ sensorDict=%{public}@", log: log, category: ConstantsLog.categoryLoopManager, type: .info, (!sensorDict.isEmpty).description, (!statusDict.isEmpty).description, sensorDict.description)
+
+        return cgm.isEmpty ? nil : cgm
+    }
+
+    /// Warm-up window for the active sensor, in minutes. Inferred from the active sensor
+    /// description (Dexcom vs Libre) with a sensible default, since xDrip does not persist
+    /// the sensor type as an enum.
+    ///
+    /// Delegates to upstream's trioWarmupMinutes, which also knows about Anubis and LibreLinkUp followers.
+    private func trioWarmupMinutesForActiveSensor() -> Double {
+        return trioWarmupMinutes()
+    }
+
+}
